@@ -1,0 +1,128 @@
+{
+ "slug": "keep-what-you-give",
+ "lang": "en",
+ "duration": "8:30",
+ "title": {
+  "en": "What If You Could Only Keep What You Gave Away?",
+  "ru": "Что если ты оставлял себе только то, что отдал?"
+ },
+ "titleCard": {
+  "en": "WHAT IF YOU COULD ONLY KEEP |WHAT YOU GAVE AWAY|?",
+  "ru": "ЧТО ЕСЛИ ТЫ ОСТАВЛЯЛ СЕБЕ ТОЛЬКО |ТО, ЧТО ОТДАЛ|?"
+ },
+ "logline": {
+  "en": "An ordinary man discovers one rule: whatever he gives away, he keeps forever, and whatever he clutches, he loses by morning. Chasing it from money to a mansion to the one person he cannot bear to lose, he learns that the only way to keep anything is to let it go.",
+  "ru": "Обычный человек открывает одно правило: что он отдаёт — остаётся с ним навсегда, что он держит — исчезает к утру. Пройдя путь от денег до особняка и до единственного человека, которого он боится потерять, он понимает: сохранить можно лишь то, что отпускаешь."
+ },
+ "speakers": [
+  {
+   "id": "narrator",
+   "name": {"en": "Narrator", "ru": "Рассказчик"},
+   "role": {"en": "Voice-over, tells the story in second person", "ru": "Голос за кадром, ведёт историю во втором лице"},
+   "look": {"en": "Never on screen", "ru": "В кадре не появляется"},
+   "file": "narrator.mp3",
+   "voice": {
+    "en": {
+     "gender": "male", "age": "30-38", "timbre": "deep, velvety, slightly husky",
+     "pace": "slow, ~120 wpm, 0.7-1.5 s pauses between sentences",
+     "intonation": "even and intimate, falling at the end of phrases, no announcer drama",
+     "mood": "calm and curious at first, hungry in the middle, warm and quietly moved at the end",
+     "accent": "neutral American, soft articulation",
+     "delivery": "close-mic, low voice, like telling a friend a story late at night",
+     "prompt": "A 30-something American man with a deep, velvety, slightly husky voice. He speaks slowly and intimately, close to the mic, almost under his breath, leaving long pauses between short sentences. Even, falling intonation. Calm and curious at first, hungry and tense in the middle, warm and quietly moved by the end. Cinematic documentary narrator, studio quality, no reverb."
+    },
+    "ru": {
+     "gender": "мужской", "age": "30-38 лет", "timbre": "низкий, бархатный, с лёгкой хрипотцой",
+     "pace": "медленный, ~110 слов/мин, паузы 0,7-1,5 с",
+     "intonation": "ровная, доверительная, понижение в конце фраз",
+     "mood": "сначала спокойно-любопытный, в середине жадный, в финале тёплый и тихо тронутый",
+     "accent": "чистый русский, мягкая дикция",
+     "delivery": "близко к микрофону, вполголоса, как рассказ другу ночью",
+     "prompt": "Мужской голос, 30-38 лет, низкий бархатный тембр с лёгкой хрипотцой. Говорит медленно и доверительно, близко к микрофону, с длинными паузами. Ровная, понижающаяся интонация. Сначала спокойный и любопытный, в середине жадный и напряжённый, в финале тёплый и тихо тронутый. Кинематографичный рассказчик, студийное качество, без эха."
+    }
+   }
+  },
+  {
+   "id": "her",
+   "name": {"en": "Her", "ru": "Она"},
+   "role": {"en": "The woman he loves; a few quiet, emotional lines", "ru": "Женщина, которую он любит; несколько тихих эмоциональных реплик"},
+   "look": {"en": "Warm-lit silhouette, soft shoulders, late 20s", "ru": "Силуэт в тёплом свете, мягкие плечи, под 30"},
+   "file": "her.mp3",
+   "voice": {
+    "en": {
+     "gender": "female", "age": "27-33", "timbre": "soft, warm, a little breathy",
+     "pace": "slow, gentle, with held pauses",
+     "intonation": "tender, rising slightly when unsure, breaking on the emotional line",
+     "mood": "guarded and hurt, then relieved and loving",
+     "accent": "neutral American",
+     "delivery": "close, almost a whisper, on the edge of tears in the climax",
+     "prompt": "A woman, late 20s, soft warm slightly breathy voice. Speaks slowly and gently with held pauses, tender and a little unsure. Guarded and quietly hurt at first, then relieved and loving. Close-mic, almost a whisper, on the edge of tears in the emotional line. Studio quality, no reverb."
+    },
+    "ru": {
+     "gender": "женский", "age": "27-33 года", "timbre": "мягкий, тёплый, чуть придыхательный",
+     "pace": "медленный, нежный, с паузами",
+     "intonation": "нежная, слегка поднимается в неуверенности, срывается на эмоциональной фразе",
+     "mood": "закрытая и раненая, потом облегчённая и любящая",
+     "accent": "чистый русский",
+     "delivery": "близко, почти шёпот, на грани слёз в кульминации",
+     "prompt": "Женский голос, под 30, мягкий тёплый чуть придыхательный. Говорит медленно и нежно, с паузами. Сначала закрытая и тихо раненая, потом облегчённая и любящая. Близко к микрофону, почти шёпот, на грани слёз в эмоциональной реплике. Студийное качество, без эха."
+    }
+   }
+  },
+  {
+   "id": "kid",
+   "name": {"en": "The Kid", "ru": "Мальчишка"},
+   "role": {"en": "A street kid he helps; one line", "ru": "Уличный мальчишка, которому он помогает; одна реплика"},
+   "look": {"en": "Small silhouette, oversized hoodie, 12-ish", "ru": "Маленький силуэт, большой худи, лет 12"},
+   "file": "kid.mp3",
+   "voice": {
+    "en": {
+     "gender": "boy", "age": "11-13", "timbre": "light, slightly raspy",
+     "pace": "normal, a little wary", "intonation": "flat, guarded, honest",
+     "mood": "distrustful but curious", "accent": "neutral American",
+     "delivery": "quiet, a bit mumbled",
+     "prompt": "A 12-year-old boy, light slightly raspy voice, wary and guarded but honest. Quiet, a little mumbled, distrustful but curious. One short line. Studio quality."
+    },
+    "ru": {
+     "gender": "мальчик", "age": "11-13 лет", "timbre": "лёгкий, чуть сиплый",
+     "pace": "обычный, настороженный", "intonation": "ровная, закрытая, честная",
+     "mood": "недоверчивый, но любопытный", "accent": "чистый русский",
+     "delivery": "тихо, чуть под нос",
+     "prompt": "Мальчик 11-13 лет, лёгкий чуть сиплый голос, настороженный, но честный. Тихо, чуть под нос, недоверчивый, но любопытный. Одна короткая реплика. Студийное качество."
+    }
+   }
+  }
+ ],
+ "hero": {
+  "en": "An ordinary man, 30s. Same dark coat and one warm detail (a worn scarf) all the way through, so he reads instantly in silhouette.",
+  "ru": "Обычный мужчина, за 30. Одно тёмное пальто и одна тёплая деталь (потёртый шарф) весь ролик, чтобы узнавался силуэтом."
+ },
+ "scenes": [
+  {"id": "S01", "time": "0:00-0:06", "part": "HOOK", "hud": "", "frame": "Extreme close-up: a single gold coin on an open palm, night-blue window light grazing it.", "shot": "Macro, slow push to the coin", "light": "cold window light from left, warm rim on the fingers", "action": "the coin catches the light, the hand tilts a little", "sound": "quiet room tone, a single soft chime, distant street", "pad": [0.2, 0.3], "lines": [{"sp": "narrator", "en": "A single gold coin sits in your open palm. Heavy. Real.", "ru": "Одна золотая монета лежит у тебя на раскрытой ладони. Тяжёлая. Настоящая."}]},
+  {"id": "S02", "time": "0:06-0:16", "part": "HOOK", "hud": "", "frame": "A cold street at night. A stranger with an empty paper cup, breath steaming. The hero's hand enters frame and drops the coin in.", "shot": "Over-the-shoulder, then insert on the cup", "light": "orange streetlight cone, blue shadows", "action": "the hero gives the coin; the stranger looks up", "sound": "wind, a bus hiss, a soft coin clink", "pad": [0.15, 0.4], "lines": [{"sp": "narrator", "en": "A stranger passes. Cold, tired, an empty cup in his hand. You don't even think. You give it away. Your last coin.", "ru": "Мимо идёт незнакомец. Замёрзший, усталый, пустой стакан в руке. Ты даже не думаешь. Просто отдаёшь. Свою последнюю монету."}]},
+  {"id": "S03", "time": "0:16-0:26", "part": "HOOK", "hud": "", "frame": "The hero walking away, back to camera. He stops. His hand finds his coat pocket. Focus-ring on the pocket.", "shot": "Wide from behind, then macro on the pocket", "light": "streetlight behind, long shadow ahead", "action": "he freezes, pulls out the same coin, stares", "sound": "footsteps stop, heartbeat, a low swell", "pad": [0.2, 0.6], "lines": [{"sp": "narrator", "en": "You turn for home. And your pocket is warm again. The same coin. Back. As if you never let it go.", "ru": "Ты идёшь домой. А в кармане снова тепло. Та же монета. Вернулась. Как будто ты её и не отдавал."}]},
+  {"id": "S04", "time": "0:26-0:31", "part": "TITLE", "hud": "", "frame": "Black screen, warm glow behind the title. The highlighted words pulse once.", "shot": "Title card", "light": "dark with a warm center glow", "action": "title fades up, the key words brighten", "sound": "deep title hit, then silence", "pad": [0.9, 1.1], "lines": []},
+  {"id": "S05", "time": "0:31-0:45", "part": "DAY 1", "hud": "DAY 1 · KEPT $0", "frame": "A small apartment at night, one lamp. The hero sits on the edge of the bed turning the coin over. A ten-dollar bill on the table.", "shot": "Medium, lamp-lit, blurred background", "light": "warm lamp cone, rest of room in shadow", "action": "he can't sleep, he pockets a ten, grabs his coat", "sound": "clock tick, lamp hum, a sigh", "pad": [1.0, 0.3], "lines": [{"sp": "narrator", "en": "At first you call it a trick of the light. But that night, you can't sleep. So you test it. A ten-dollar bill, handed to a man on a bench.", "ru": "Сначала ты списываешь это на игру света. Но той ночью ты не можешь уснуть. И ты проверяешь. Десятка — мужчине на скамейке."}]},
+  {"id": "S06", "time": "0:45-0:58", "part": "DAY 1", "hud": "DAY 1 · KEPT $0", "frame": "Morning light. The same ten, folded neat, on the pillow. The hero's eyes open wide. Then a montage insert: his hands giving bills to many open hands.", "shot": "Insert on pillow, then quick inserts of giving", "light": "cool dawn through curtains", "action": "he finds the bill returned, then gives more and more", "sound": "birds, pages of cash, a rising pulse", "pad": [0.3, 0.3], "lines": [{"sp": "narrator", "en": "By morning it's back on your pillow, folded neat. So you give more. A hundred. Then everything in your wallet.", "ru": "К утру она снова на подушке, аккуратно сложена. И ты отдаёшь больше. Сотню. Потом всё, что есть в кошельке."}]},
+  {"id": "S07", "time": "0:58-1:12", "part": "DAY 1", "hud": "DAY 1 · KEPT $4,300", "frame": "The hero opens the wallet in disbelief: it's full again, fuller. A small counter capsule ticks up in the corner.", "shot": "Close on the wallet, counter in HUD", "light": "warm morning, soft glow on the cash", "action": "the wallet fills; the HUD number climbs", "sound": "soft shimmer, the counter ticking", "pad": [0.3, 0.4], "lines": [{"sp": "narrator", "en": "And every morning it returns. More than you gave. The giving doesn't empty you. It fills you.", "ru": "И каждое утро оно возвращается. Больше, чем ты отдал. Отдавая, ты не пустеешь. Ты наполняешься."}]},
+  {"id": "S08", "time": "1:12-1:28", "part": "DAY 1", "hud": "DAY 1 · KEPT $4,300", "frame": "Night. He pushes a thick stack of cash into a drawer and turns a small key. Cut to: morning, the drawer slides open — empty, a little dust.", "shot": "Insert on the key, then the empty drawer", "light": "single lamp, then grey morning", "action": "he locks the cash away; by morning it's gone", "sound": "key turn, drawer scrape, hollow silence", "pad": [0.3, 0.6], "lines": [{"sp": "narrator", "en": "So you try the other side of the rule. You lock a thick stack of cash in a drawer. You keep it. In the morning, the drawer is empty. Not stolen. Just gone.", "ru": "И ты проверяешь другую сторону правила. Запираешь толстую пачку в ящик. Оставляешь себе. Утром ящик пуст. Не украли. Просто исчезло."}]},
+  {"id": "S09", "time": "1:28-1:36", "part": "DAY 1", "hud": "", "frame": "The hero's face, half in lamp light, understanding dawning. His open hand vs a closing fist.", "shot": "Close-up on the face, then two hands", "light": "warm key on one side, blue fill", "action": "a slow realization, the fist opens", "sound": "a low tone, a held breath", "pad": [0.4, 0.8], "lines": [{"sp": "narrator", "en": "Whatever you hold, you lose. Whatever you give, you keep.", "ru": "Что держишь — теряешь. Что отдаёшь — остаётся с тобой."}]},
+  {"id": "S10", "time": "1:36-1:54", "part": "DAY 7", "hud": "DAY 7 · KEPT $90,000", "frame": "Daylight street, busy. The hero moves through a crowd pressing cash into every open hand, fast, almost feverish. The HUD climbs hard.", "shot": "Tracking with him, hands in and out of frame", "light": "flat daylight, warm faces", "action": "he gives to everyone, the number races up", "sound": "crowd, paper, an eager rhythm", "pad": [0.6, 0.3], "lines": [{"sp": "narrator", "en": "Once you believe it, you can't stop. You give like a man on fire, emptying your accounts into every open hand. And the number that is truly yours only climbs.", "ru": "Как только поверишь — не остановишься. Ты раздаёшь как одержимый, опустошая счета в каждую протянутую ладонь. А число, что по-настоящему твоё, только растёт."}]},
+  {"id": "S11", "time": "1:54-2:08", "part": "DAY 7", "hud": "DAY 7 · KEPT $90,000", "frame": "A big house on a hill, a sleek car, a watch on the wrist. The hero swings an iron gate shut and locks it, smug.", "shot": "Wide establishing, then insert on the lock", "light": "golden hour, long warm shadows", "action": "he buys it all and locks the gate", "sound": "gate clang, a satisfied exhale", "pad": [0.8, 0.3], "lines": [{"sp": "narrator", "en": "You think you've beaten it. You buy the house on the hill, the car, the watch. And you lock the gate behind them.", "ru": "Ты думаешь, что обыграл правило. Покупаешь дом на холме, машину, часы. И запираешь за ними ворота."}]},
+  {"id": "S12", "time": "2:08-2:22", "part": "DAY 7", "hud": "", "frame": "Dawn. The same gate swings open on its own onto an empty, weedy lot. No house. No car. Just morning fog.", "shot": "Wide, slow dolly through the open gate", "light": "pale cold dawn, thin fog", "action": "the gate opens on nothing; he stands frozen", "sound": "a creak, wind, one crow", "pad": [1.0, 1.0], "lines": [{"sp": "narrator", "en": "At dawn, the gate swings open onto an empty lot. Weeds. Silence. The rule doesn't care how clever you are.", "ru": "На рассвете ворота открываются на пустырь. Бурьян. Тишина. Правилу плевать, какой ты умный."}]},
+  {"id": "S13", "time": "2:22-2:40", "part": "WEEK 3", "hud": "WEEK 3", "frame": "Under a bridge, a family wrapped in blankets. The hero presses a set of house keys into the father's hands and walks away with empty pockets.", "shot": "Medium two-shot, then wide of him leaving", "light": "sodium orange under the bridge, blue beyond", "action": "he gives the house away; the family stares", "sound": "distant traffic, soft rain, keys", "pad": [1.2, 0.4], "lines": [{"sp": "narrator", "en": "So you stop holding anything at all. The next house, you give away, to a family under the bridge. You hand them the keys and walk off with nothing.", "ru": "И ты перестаёшь держать хоть что-то. Следующий дом ты отдаёшь — семье под мостом. Отдаёшь ключи и уходишь с пустыми руками."}]},
+  {"id": "S14", "time": "2:40-2:50", "part": "WEEK 3", "hud": "WEEK 3", "frame": "That same house later, lit warm from inside, kids' drawings in the window. The hero stands on the path, welcome.", "shot": "Wide, warm, soft focus", "light": "warm interior glow, blue evening", "action": "the house glows; he can always return", "sound": "faint laughter inside, warm pad", "pad": [0.5, 0.6], "lines": [{"sp": "narrator", "en": "And somehow, it stays a home you can always come back to.", "ru": "И почему-то он остаётся домом, куда ты всегда можешь вернуться."}]},
+  {"id": "S15", "time": "2:50-3:08", "part": "THE SHIFT", "hud": "", "frame": "A small table, two cups. The hero sits across from the kid, listening. Clocks and phones blurred in the background.", "shot": "Medium, intimate, shallow focus", "light": "warm lamp, night window behind", "action": "he gives his time, his attention, late at night", "sound": "cafe hum, a spoon, soft rain", "pad": [0.8, 0.3], "lines": [{"sp": "narrator", "en": "Then, slowly, the money stops being the point. You start giving things money can't buy. Your mornings. Your patience. Your three a.m. calls to a kid with no one else.", "ru": "Потом, медленно, дело перестаёт быть в деньгах. Ты начинаешь отдавать то, что не купишь. Своё утро. Своё терпение. Свои звонки в три ночи мальчишке, которому больше некому звонить."}]},
+  {"id": "S16", "time": "3:08-3:20", "part": "THE SHIFT", "hud": "", "frame": "Close on the kid, guarded, then on the hero's calm face.", "shot": "Close-up, shot-reverse", "light": "warm key, soft shadows", "action": "the kid asks; the hero just shrugs, gentle", "sound": "quiet room, a held pause", "pad": [0.4, 0.5], "lines": [{"sp": "kid", "en": "Why do you even help me?", "ru": "А тебе-то зачем мне помогать?", "tone": {"en": "wary, testing", "ru": "настороженно, с вызовом"}}, {"sp": "narrator", "en": "You don't have an answer. You just do. And every hour you give, you keep.", "ru": "У тебя нет ответа. Ты просто помогаешь. И каждый отданный час остаётся с тобой."}]},
+  {"id": "S17", "time": "3:20-3:30", "part": "THE SHIFT", "hud": "", "frame": "A quiet street where people nod at the hero, a shopkeeper waves. He's known, warm.", "shot": "Wide, gentle tracking", "light": "soft morning gold", "action": "the city recognizes him", "sound": "street life, a friendly whistle", "pad": [0.5, 0.5], "lines": [{"sp": "narrator", "en": "The city learns your face. The man who owns only what he's handed away.", "ru": "Город узнаёт твоё лицо. Человек, у которого есть лишь то, что он раздал."}]},
+  {"id": "S18", "time": "3:30-3:42", "part": "THE HARD PART", "hud": "", "frame": "A home at dusk. In the warm doorway, her silhouette. The hero watches her from across the room, a photo of them on the shelf.", "shot": "Wide, warm, then insert on the photo", "light": "amber doorway, blue room", "action": "he looks at her; the one thing he's never given", "sound": "soft pad, a clock, rain on glass", "pad": [1.0, 0.4], "lines": [{"sp": "narrator", "en": "But there is one thing you have never given. Her.", "ru": "Но есть одно, что ты так и не отдал. Её."}]},
+  {"id": "S19", "time": "3:42-4:00", "part": "THE HARD PART", "hud": "", "frame": "The hero's hand closing tightly around hers, knuckles white. His face tense, afraid.", "shot": "Insert on the gripping hands, then his face", "light": "low warm key, heavy shadow", "action": "he holds her too tight, scared", "sound": "a low unease, a slow heartbeat", "pad": [0.6, 0.5], "lines": [{"sp": "narrator", "en": "You hold her so tightly your knuckles go white. Because you've seen what the rule does to the things you keep. And you are terrified it will take her too.", "ru": "Ты держишь её так крепко, что белеют костяшки. Ведь ты видел, что правило делает с тем, что держишь. И ты в ужасе, что оно заберёт и её."}]},
+  {"id": "S20", "time": "4:00-4:16", "part": "THE HARD PART", "hud": "", "frame": "Her face, warm but hurt, pulling back a little. The room's light thinning behind her.", "shot": "Close-up on her, soft", "light": "warm fading to cool", "action": "she speaks quietly; he flinches", "sound": "rain, a dimming pad", "pad": [0.5, 0.7], "lines": [{"sp": "her", "en": "You're holding on so hard... it feels like a cage.", "ru": "Ты держишь так крепко... будто это клетка.", "tone": {"en": "gentle, wounded", "ru": "мягко, раненно"}}, {"sp": "narrator", "en": "And that grip is exactly how you start to lose her.", "ru": "И именно эта хватка — то, как ты начинаешь её терять."}]},
+  {"id": "S21", "time": "4:16-4:40", "part": "CLIMAX", "hud": "", "frame": "The last night. The hero slowly opens his clenched hands, palms up, letting go. The front door behind them stands open to the dark.", "shot": "Medium, slow, the open door in frame", "light": "one warm lamp, a cold draft of blue from the door", "action": "he opens his hands and offers her the open door", "sound": "near silence, a single low note, wind at the door", "pad": [1.2, 0.6], "lines": [{"sp": "narrator", "en": "So on the last night, you do the hardest thing the rule has ever asked. You open your hands. You give her the one thing you were most afraid to lose. Her freedom. Go, if you need to. The door is open. I won't hold you.", "ru": "И в последнюю ночь ты делаешь самое тяжёлое, о чём просило правило. Ты раскрываешь ладони. Отдаёшь ей то, что боялся потерять больше всего. Её свободу. Уходи, если нужно. Дверь открыта. Я не держу тебя."}]},
+  {"id": "S22", "time": "4:40-5:00", "part": "CLIMAX", "hud": "", "frame": "Her eyes fill. She looks at the open door, then back at him. A long, trembling beat.", "shot": "Close-up on her, tears held", "light": "warm key catching the wet in her eyes", "action": "she realizes he means it; he braces", "sound": "a single sustained note, a breath", "pad": [0.6, 1.0], "lines": [{"sp": "her", "en": "...you're really letting me choose?", "ru": "...ты правда даёшь мне выбрать?", "tone": {"en": "near tears, disbelieving", "ru": "на грани слёз, не веря"}}, {"sp": "narrator", "en": "And for the first time, you mean it. You give away the person you could not stand to lose. And you brace for the empty room.", "ru": "И впервые ты говоришь это всерьёз. Ты отдаёшь человека, потерять которого не мог бы вынести. И готовишься к пустой комнате."}]},
+  {"id": "S23", "time": "5:00-5:20", "part": "RESOLUTION", "hud": "", "frame": "Morning. Soft gold light. She is still there, asleep on his shoulder, the door closed and calm. His eyes open; relief floods his face.", "shot": "Wide to medium, warm", "light": "warm dawn, soft and full", "action": "she stayed; he exhales years of fear", "sound": "birds, a warm swelling pad", "pad": [1.0, 0.6], "lines": [{"sp": "narrator", "en": "But in the morning, she's still there. Not because the rule trapped her. Because, finally, nothing did. The only way to keep her was to stop keeping her at all.", "ru": "Но утром она всё ещё рядом. Не потому, что правило её заперло. А потому, что наконец ничто не держало. Единственный способ сохранить её — перестать её удерживать."}]},
+  {"id": "S24", "time": "5:20-5:40", "part": "ENDING", "hud": "", "frame": "A montage of years in soft dissolves: an empty safe, a bare shelf, and a full, warm life, people, light, laughter.", "shot": "Slow dissolves, wide", "light": "warm, golden, lived-in", "action": "time passes; he owns nothing and has everything", "sound": "a gentle piano theme", "pad": [0.8, 0.5], "lines": [{"sp": "narrator", "en": "Years go by. Your safe is empty. Your name is on nothing you own. And you have never, in your whole life, had more.", "ru": "Проходят годы. Твой сейф пуст. Твоё имя не записано ни на чём. И никогда в жизни у тебя не было так много."}]},
+  {"id": "S25", "time": "5:40-6:00", "part": "ENDING", "hud": "", "frame": "The first gold coin, older now, on his open palm again. A small child reaches up for it. He gives it, no hesitation, and smiles.", "shot": "Macro on the coin, then wide of the gift", "light": "warm evening, soft rim", "action": "he gives the coin away one more time", "sound": "the single soft chime from the start, warm", "pad": [0.8, 0.8], "lines": [{"sp": "narrator", "en": "That first gold coin sits in your palm again. Older. Warmer. A child reaches up for it. And you don't even pause. You give it away. And you smile.", "ru": "Та первая золотая монета снова у тебя на ладони. Старше. Теплее. Ребёнок тянется к ней. И ты не медлишь ни секунды. Ты отдаёшь её. И улыбаешься."}]},
+  {"id": "S26", "time": "6:00-6:20", "part": "QUESTION", "hud": "", "frame": "The hero's open hand, empty now, held toward the camera, warm light in the palm. Then soft darkness.", "shot": "Close on the open hand, slow push", "light": "warm center glow, edges fading", "action": "the empty open hand, offered to you", "sound": "theme resolves, then quiet", "pad": [0.8, 2.5], "lines": [{"sp": "narrator", "en": "Everything you clutched, you lost. Everything you gave, you kept. So, what would you give away first? Tell me, down in the comments.", "ru": "Всё, что ты сжимал, ты потерял. Всё, что отдал, осталось с тобой. Так что бы ты отдал первым? Напиши мне в комментариях."}]}
+ ]
+}

@@ -1,0 +1,446 @@
+{
+ "part": "PART 1",
+ "total": 312.456,
+ "segments": [
+  {
+   "type": "hook",
+   "text": "Stop fighting|Claude Code.",
+   "sub": "SET IT UP RIGHT",
+   "start": 0.3,
+   "dur": 24.14
+  },
+  {
+   "type": "model",
+   "blocks": [
+    {
+     "label": "RULES",
+     "color": "#8CC8FF"
+    },
+    {
+     "label": "PROMPTS",
+     "color": "#F2A24A"
+    },
+    {
+     "label": "SKILLS",
+     "color": "#7CF29A"
+    }
+   ],
+   "text": "Most people only use the middle one.",
+   "start": 24.44,
+   "dur": 20.192
+  },
+  {
+   "type": "title",
+   "num": "1",
+   "title": "CLAUDE.md",
+   "start": 44.632,
+   "dur": 5.204
+  },
+  {
+   "type": "code",
+   "file": "CLAUDE.md",
+   "lines": [
+    [
+     [
+      "# Project: payments-api",
+      "#8aa0c8"
+     ]
+    ],
+    [
+     [
+      "Stack: Node 20, Postgres, Drizzle.",
+      "#d6dcea"
+     ]
+    ],
+    [
+     [
+      "Test: pnpm test   Lint: pnpm lint",
+      "#d6dcea"
+     ]
+    ],
+    [
+     [
+      "Rules:",
+      "#8aa0c8"
+     ]
+    ],
+    [
+     [
+      "- never edit /generated",
+      "#7CF29A"
+     ]
+    ],
+    [
+     [
+      "- every endpoint needs a test",
+      "#7CF29A"
+     ]
+    ],
+    [
+     [
+      "- use the logger, never console.log",
+      "#7CF29A"
+     ]
+    ]
+   ],
+   "start": 49.836,
+   "dur": 16.626
+  },
+  {
+   "type": "point",
+   "text": "Say it once.|Claude obeys it every time.",
+   "sub": "it's always loaded \u2014 keep it tight",
+   "start": 66.462,
+   "dur": 16.412
+  },
+  {
+   "type": "point",
+   "text": "/init|and Claude drafts it for you.",
+   "sub": "then trim it to the essentials",
+   "start": 82.874,
+   "dur": 12.644
+  },
+  {
+   "type": "code",
+   "file": "where CLAUDE.md lives",
+   "lines": [
+    [
+     [
+      "~/.claude/CLAUDE.md",
+      "#F2C14E"
+     ]
+    ],
+    [
+     [
+      "   your personal defaults",
+      "#8aa0c8"
+     ]
+    ],
+    [
+     [
+      "./CLAUDE.md",
+      "#F2C14E"
+     ]
+    ],
+    [
+     [
+      "   this project's rules",
+      "#8aa0c8"
+     ]
+    ],
+    [
+     [
+      "packages/api/CLAUDE.md",
+      "#F2C14E"
+     ]
+    ],
+    [
+     [
+      "   rules just for the api",
+      "#8aa0c8"
+     ]
+    ]
+   ],
+   "start": 95.518,
+   "dur": 16.05
+  },
+  {
+   "type": "point",
+   "text": "Start a line with #|to save a memory instantly.",
+   "sub": "",
+   "start": 111.568,
+   "dur": 11.84
+  },
+  {
+   "type": "title",
+   "num": "2",
+   "title": "How to ask",
+   "start": 123.408,
+   "dur": 5.804
+  },
+  {
+   "type": "split",
+   "left": {
+    "label": "VAGUE",
+    "lines": [
+     [
+      [
+       "fix the login bug",
+       "#d6dcea"
+      ]
+     ]
+    ]
+   },
+   "right": {
+    "label": "SHARP",
+    "lines": [
+     [
+      [
+       "login fails with 2FA on.",
+       "#d6dcea"
+      ]
+     ],
+     [
+      [
+       "repro: login to 500 on /verify.",
+       "#d6dcea"
+      ]
+     ],
+     [
+      [
+       "fix auth/verify.ts,",
+       "#d6dcea"
+      ]
+     ],
+     [
+      [
+       "keep the flow, add a test.",
+       "#d6dcea"
+      ]
+     ]
+    ]
+   },
+   "start": 129.212,
+   "dur": 9.018
+  },
+  {
+   "type": "model",
+   "blocks": [
+    {
+     "label": "CONTEXT",
+     "color": "#8CC8FF"
+    },
+    {
+     "label": "TARGET",
+     "color": "#F2A24A"
+    },
+    {
+     "label": "DONE",
+     "color": "#7CF29A"
+    },
+    {
+     "label": "PLAN",
+     "color": "#F2C14E"
+    }
+   ],
+   "text": "What every good prompt gives Claude.",
+   "start": 138.23,
+   "dur": 14.636
+  },
+  {
+   "type": "point",
+   "text": "Plan first.|Approve. Then it codes.",
+   "sub": "your best defense against wasted work",
+   "start": 152.866,
+   "dur": 14.78
+  },
+  {
+   "type": "code",
+   "file": "a sharp prompt",
+   "lines": [
+    [
+     [
+      "add pagination to @api/users.ts",
+      "#d6dcea"
+     ]
+    ],
+    [
+     [
+      "match the style of @api/orders.ts",
+      "#d6dcea"
+     ]
+    ],
+    [
+     [
+      "",
+      "#8aa0c8"
+     ]
+    ],
+    [
+     [
+      "# one example > a paragraph",
+      "#7CF29A"
+     ]
+    ]
+   ],
+   "start": 167.646,
+   "dur": 15.45
+  },
+  {
+   "type": "point",
+   "text": "You are the reviewer.|Claude is the hands.",
+   "sub": "small steps \u2014 verify \u2014 repeat",
+   "start": 183.096,
+   "dur": 12.632
+  },
+  {
+   "type": "title",
+   "num": "3",
+   "title": "Skills",
+   "start": 195.728,
+   "dur": 4.532
+  },
+  {
+   "type": "code",
+   "file": ".claude/skills/pr-review/SKILL.md",
+   "lines": [
+    [
+     [
+      "---",
+      "#8aa0c8"
+     ]
+    ],
+    [
+     [
+      "name: pr-review",
+      "#d6dcea"
+     ]
+    ],
+    [
+     [
+      "description: Review a PR for bugs,",
+      "#d6dcea"
+     ]
+    ],
+    [
+     [
+      "  missing tests, our conventions",
+      "#d6dcea"
+     ]
+    ],
+    [
+     [
+      "---",
+      "#8aa0c8"
+     ]
+    ],
+    [
+     [
+      "Steps: run the diff, check errors,",
+      "#d6dcea"
+     ]
+    ],
+    [
+     [
+      "verify tests, flag console.log...",
+      "#d6dcea"
+     ]
+    ]
+   ],
+   "start": 200.26,
+   "dur": 13.938
+  },
+  {
+   "type": "point",
+   "text": "Claude runs it automatically.|Or type /pr-review.",
+   "sub": "the same workflow, every time",
+   "start": 214.198,
+   "dur": 16.124
+  },
+  {
+   "type": "code",
+   "file": ".claude/skills/deploy/SKILL.md",
+   "lines": [
+    [
+     [
+      "name: deploy",
+      "#d6dcea"
+     ]
+    ],
+    [
+     [
+      "description: Ship to prod safely",
+      "#d6dcea"
+     ]
+    ],
+    [
+     [
+      "---",
+      "#8aa0c8"
+     ]
+    ],
+    [
+     [
+      "1. run tests + typecheck",
+      "#7CF29A"
+     ]
+    ],
+    [
+     [
+      "2. bump version, tag",
+      "#7CF29A"
+     ]
+    ],
+    [
+     [
+      "3. deploy, then smoke-test",
+      "#7CF29A"
+     ]
+    ]
+   ],
+   "start": 230.322,
+   "dur": 14.946
+  },
+  {
+   "type": "point",
+   "text": "\u201cTurn this into a skill.\u201d|Or install with /plugin.",
+   "sub": "commit it to your repo \u2014 the team gets it too",
+   "start": 245.268,
+   "dur": 13.4
+  },
+  {
+   "type": "title",
+   "num": "!",
+   "title": "3 mistakes",
+   "start": 258.668,
+   "dur": 4.268
+  },
+  {
+   "type": "model",
+   "blocks": [
+    {
+     "label": "GIANT PROMPT",
+     "color": "#FF6A5A"
+    },
+    {
+     "label": "NO CHECK",
+     "color": "#FF6A5A"
+    },
+    {
+     "label": "STALE RULES",
+     "color": "#FF6A5A"
+    }
+   ],
+   "text": "Avoid these and Claude stays sharp.",
+   "start": 262.936,
+   "dur": 17.684
+  },
+  {
+   "type": "model",
+   "blocks": [
+    {
+     "label": "RULES",
+     "color": "#8CC8FF"
+    },
+    {
+     "label": "TARGET",
+     "color": "#F2A24A"
+    },
+    {
+     "label": "PLAYBOOK",
+     "color": "#7CF29A"
+    }
+   ],
+   "text": "Now 'fix it' actually means something.",
+   "start": 280.62,
+   "dur": 12.62
+  },
+  {
+   "type": "outro",
+   "text": "Which one are you missing?|Tell me below \ud83d\udc47",
+   "sub": "PART 2: SUBAGENTS \u00b7 MCP \u00b7 HOOKS",
+   "start": 293.24,
+   "dur": 19.216
+  }
+ ]
+}

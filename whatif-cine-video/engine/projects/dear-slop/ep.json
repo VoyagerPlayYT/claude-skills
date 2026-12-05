@@ -1,0 +1,141 @@
+{
+ "slug": "my-saas",
+ "total": 35.644,
+ "fixAt": 22.3,
+ "metric": {
+  "label": "SLOP SCORE",
+  "from": "92",
+  "to": "8"
+ },
+ "lines": [
+  {
+   "bad": [
+    [
+     "const doThing = () => { /* 120 lines */ }",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "import { doThing } ",
+     "#8aa0c8"
+    ],
+    [
+     "from './utils'",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "DUPLICATED x12"
+  },
+  {
+   "bad": [
+    [
+     "let data: ",
+     "#d6dcea"
+    ],
+    [
+     "any",
+     "#FF8a7a"
+    ],
+    [
+     " = fetch()",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "const data: ",
+     "#8aa0c8"
+    ],
+    [
+     "User[]",
+     "#b6f0c8"
+    ],
+    [
+     " = await api()",
+     "#d6dcea"
+    ]
+   ],
+   "tag": "NO TYPES"
+  },
+  {
+   "bad": [
+    [
+     "catch (e) { }",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "catch (e) { ",
+     "#8aa0c8"
+    ],
+    [
+     "report(e)",
+     "#b6f0c8"
+    ],
+    [
+     " }",
+     "#8aa0c8"
+    ]
+   ],
+   "tag": "ERRORS SWALLOWED"
+  }
+ ],
+ "beats": [
+  {
+   "sp": "dev",
+   "start": 0.3,
+   "end": 3.324,
+   "cap": "Why is my app so... AI slop?"
+  },
+  {
+   "sp": "dev",
+   "start": 3.674,
+   "end": 6.794,
+   "cap": "It works, but it makes me feel sick."
+  },
+  {
+   "sp": "cla",
+   "start": 7.294,
+   "end": 11.758,
+   "cap": "The same function \u2014 copy-pasted x12."
+  },
+  {
+   "sp": "cla",
+   "start": 12.108,
+   "end": 15.948,
+   "cap": "No types. Every error swallowed."
+  },
+  {
+   "sp": "dev",
+   "start": 16.448,
+   "end": 18.968,
+   "cap": "So it is held together with vibes."
+  },
+  {
+   "sp": "cla",
+   "start": 19.468,
+   "end": 22.3,
+   "cap": "Watch \u2014 I will clean it up."
+  },
+  {
+   "sp": "cla",
+   "start": 22.65,
+   "end": 27.33,
+   "cap": "Shared helpers. Real types. Real errors."
+  },
+  {
+   "sp": "cla",
+   "start": 27.68,
+   "end": 30.872,
+   "cap": "Slop score: 92 to 8."
+  },
+  {
+   "sp": "dev",
+   "start": 31.372,
+   "end": 33.244,
+   "cap": "...okay, that is beautiful."
+  }
+ ]
+}

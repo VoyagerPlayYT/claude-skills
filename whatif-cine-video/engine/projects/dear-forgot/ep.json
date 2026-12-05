@@ -1,0 +1,113 @@
+{
+ "slug": "my-code",
+ "total": 32.068,
+ "fixAt": 20.332,
+ "metric": {
+  "label": "CODE I UNDERSTAND",
+  "from": "12%",
+  "to": "100%"
+ },
+ "lines": [
+  {
+   "bad": [
+    [
+     "pasted 400 lines, never read",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "read + renamed every function",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "NO IDEA WHY"
+  },
+  {
+   "bad": [
+    [
+     "can't debug it without AI",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "explain first, then I type",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "ZERO CONTEXT"
+  },
+  {
+   "bad": [
+    [
+     "asked AI for a for-loop",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "wrote it myself",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "SKILL ROT"
+  }
+ ],
+ "beats": [
+  {
+   "sp": "dev",
+   "start": 0.3,
+   "end": 3.684,
+   "cap": "I can't code without you anymore."
+  },
+  {
+   "sp": "dev",
+   "start": 4.034,
+   "end": 6.602,
+   "cap": "I open an empty file and freeze."
+  },
+  {
+   "sp": "cla",
+   "start": 7.102,
+   "end": 10.126,
+   "cap": "You never read what you shipped."
+  },
+  {
+   "sp": "cla",
+   "start": 10.476,
+   "end": 13.524,
+   "cap": "400 lines. You can't explain one."
+  },
+  {
+   "sp": "dev",
+   "start": 14.024,
+   "end": 17.12,
+   "cap": "So I'm just a paste button."
+  },
+  {
+   "sp": "cla",
+   "start": 17.62,
+   "end": 20.332,
+   "cap": "Not yet. Let's change this."
+  },
+  {
+   "sp": "cla",
+   "start": 20.682,
+   "end": 23.778,
+   "cap": "I explain. You type. You own it."
+  },
+  {
+   "sp": "cla",
+   "start": 24.128,
+   "end": 26.936,
+   "cap": "12% \u2192 100%."
+  },
+  {
+   "sp": "dev",
+   "start": 27.436,
+   "end": 29.668,
+   "cap": "...I wrote that one myself."
+  }
+ ]
+}

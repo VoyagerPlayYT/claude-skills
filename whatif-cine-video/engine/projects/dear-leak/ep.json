@@ -1,0 +1,113 @@
+{
+ "slug": "leak",
+ "total": 34.036,
+ "fixAt": 21.484,
+ "metric": {
+  "label": "MEMORY",
+  "from": "14.2GB",
+  "to": "180MB"
+ },
+ "lines": [
+  {
+   "bad": [
+    [
+     "cache[key] = data // forever",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "new LRUCache({ max: 500 })",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "UNBOUNDED"
+  },
+  {
+   "bad": [
+    [
+     "setInterval(poll, 1000)",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "clearInterval on unmount",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "NEVER CLEARED"
+  },
+  {
+   "bad": [
+    [
+     "listeners: 48,912",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "removeListener() added",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "LEAKED HANDLERS"
+  }
+ ],
+ "beats": [
+  {
+   "sp": "dev",
+   "start": 0.3,
+   "end": 3.78,
+   "cap": "Why does my app crash every night?"
+  },
+  {
+   "sp": "dev",
+   "start": 4.13,
+   "end": 7.826,
+   "cap": "Fine all day. Dead at 3 AM."
+  },
+  {
+   "sp": "cla",
+   "start": 8.326,
+   "end": 11.518,
+   "cap": "Memory climbs. Never drops."
+  },
+  {
+   "sp": "cla",
+   "start": 11.868,
+   "end": 15.564,
+   "cap": "No cache limit. Timers never cleared."
+  },
+  {
+   "sp": "dev",
+   "start": 16.064,
+   "end": 18.824,
+   "cap": "It eats itself while I sleep."
+  },
+  {
+   "sp": "cla",
+   "start": 19.324,
+   "end": 21.484,
+   "cap": "Every night. Let me cap it."
+  },
+  {
+   "sp": "cla",
+   "start": 21.834,
+   "end": 25.914,
+   "cap": "Bound. Clear. Drop."
+  },
+  {
+   "sp": "cla",
+   "start": 26.264,
+   "end": 29.264,
+   "cap": "14.2GB \u2192 180MB."
+  },
+  {
+   "sp": "dev",
+   "start": 29.764,
+   "end": 31.636,
+   "cap": "...it survived the night."
+  }
+ ]
+}

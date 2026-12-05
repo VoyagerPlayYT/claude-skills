@@ -1,0 +1,317 @@
+{
+ "part": "PART 2",
+ "total": 275.04,
+ "segments": [
+  {
+   "type": "hook",
+   "text": "Claude Code,|like a whole team.",
+   "sub": "THE ADVANCED SETUP",
+   "start": 0.3,
+   "dur": 23.204
+  },
+  {
+   "type": "model",
+   "blocks": [
+    {
+     "label": "SUBAGENTS",
+     "color": "#8CC8FF"
+    },
+    {
+     "label": "MCP",
+     "color": "#F2A24A"
+    },
+    {
+     "label": "HOOKS",
+     "color": "#7CF29A"
+    },
+    {
+     "label": "CONTEXT",
+     "color": "#F2C14E"
+    }
+   ],
+   "text": "Four tools. Four bottlenecks gone.",
+   "start": 23.504,
+   "dur": 13.136
+  },
+  {
+   "type": "title",
+   "num": "1",
+   "title": "Subagents",
+   "start": 36.64,
+   "dur": 5.012
+  },
+  {
+   "type": "code",
+   "file": "claude \u2014 subagents",
+   "lines": [
+    [
+     [
+      "you> use a subagent to find every",
+      "#d6dcea"
+     ]
+    ],
+    [
+     [
+      "     call to chargeCard()",
+      "#d6dcea"
+     ]
+    ],
+    [
+     [
+      "",
+      "#8aa0c8"
+     ]
+    ],
+    [
+     [
+      "explorer agent   ... scanning",
+      "#7CF29A"
+     ]
+    ],
+    [
+     [
+      "test agent       ... writing",
+      "#7CF29A"
+     ]
+    ],
+    [
+     [
+      "review agent     ... checking",
+      "#7CF29A"
+     ]
+    ]
+   ],
+   "start": 41.652,
+   "dur": 18.954
+  },
+  {
+   "type": "point",
+   "text": "They work in parallel.|You stay the orchestrator.",
+   "sub": "each agent gets its own clean context",
+   "start": 60.606,
+   "dur": 12.452
+  },
+  {
+   "type": "point",
+   "text": "Use them for big, parallel work.|Not for one-line edits.",
+   "sub": "",
+   "start": 73.058,
+   "dur": 15.248
+  },
+  {
+   "type": "title",
+   "num": "2",
+   "title": "MCP",
+   "start": 88.306,
+   "dur": 5.636
+  },
+  {
+   "type": "code",
+   "file": "connect your tools",
+   "lines": [
+    [
+     [
+      "$ claude mcp add postgres",
+      "#d6dcea"
+     ]
+    ],
+    [
+     [
+      "$ claude mcp add github",
+      "#d6dcea"
+     ]
+    ],
+    [
+     [
+      "$ claude mcp add sentry",
+      "#d6dcea"
+     ]
+    ],
+    [
+     [
+      "",
+      "#8aa0c8"
+     ]
+    ],
+    [
+     [
+      "3 servers connected",
+      "#7CF29A"
+     ]
+    ]
+   ],
+   "start": 93.942,
+   "dur": 15.762
+  },
+  {
+   "type": "point",
+   "text": "Claude reads your real data.|No more copy-paste.",
+   "sub": "logs, rows, issues \u2014 straight from the source",
+   "start": 109.704,
+   "dur": 14.66
+  },
+  {
+   "type": "point",
+   "text": "Only connect servers you trust.|Review their permissions.",
+   "sub": "it reads real data and takes real actions",
+   "start": 124.364,
+   "dur": 14.72
+  },
+  {
+   "type": "title",
+   "num": "3",
+   "title": "Hooks",
+   "start": 139.084,
+   "dur": 5.564
+  },
+  {
+   "type": "code",
+   "file": ".claude/settings.json",
+   "lines": [
+    [
+     [
+      "\"hooks\": {",
+      "#8aa0c8"
+     ]
+    ],
+    [
+     [
+      "  \"PostToolUse\": [",
+      "#d6dcea"
+     ]
+    ],
+    [
+     [
+      "    prettier --write $FILE,",
+      "#7CF29A"
+     ]
+    ],
+    [
+     [
+      "    pnpm test --related",
+      "#7CF29A"
+     ]
+    ],
+    [
+     [
+      "  ]",
+      "#d6dcea"
+     ]
+    ],
+    [
+     [
+      "}",
+      "#8aa0c8"
+     ]
+    ]
+   ],
+   "start": 144.648,
+   "dur": 17.082
+  },
+  {
+   "type": "code",
+   "file": "a guardrail hook",
+   "lines": [
+    [
+     [
+      "\"PreToolUse\": [",
+      "#8aa0c8"
+     ]
+    ],
+    [
+     [
+      "  if $FILE in /migrations:",
+      "#d6dcea"
+     ]
+    ],
+    [
+     [
+      "    deny \"protected path\"",
+      "#FF6A5A"
+     ]
+    ],
+    [
+     [
+      "]",
+      "#8aa0c8"
+     ]
+    ]
+   ],
+   "start": 161.73,
+   "dur": 12.474
+  },
+  {
+   "type": "point",
+   "text": "Rules that|enforce themselves.",
+   "sub": "the harness runs them \u2014 always",
+   "start": 174.204,
+   "dur": 12.032
+  },
+  {
+   "type": "title",
+   "num": "4",
+   "title": "Context",
+   "start": 186.236,
+   "dur": 4.604
+  },
+  {
+   "type": "point",
+   "text": "A bloated context|is a dumber Claude.",
+   "sub": "keep it focused on the task",
+   "start": 190.84,
+   "dur": 14.06
+  },
+  {
+   "type": "point",
+   "text": "/compact \u00b7 fresh sessions \u00b7 @files",
+   "sub": "a focused context is a fast one",
+   "start": 204.9,
+   "dur": 16.856
+  },
+  {
+   "type": "title",
+   "num": "+",
+   "title": "Worktrees",
+   "start": 221.756,
+   "dur": 4.244
+  },
+  {
+   "type": "point",
+   "text": "Isolated copies.|You review, then merge.",
+   "sub": "git worktrees + plan mode for risky work",
+   "start": 226.0,
+   "dur": 15.956
+  },
+  {
+   "type": "model",
+   "blocks": [
+    {
+     "label": "SCALE",
+     "color": "#8CC8FF"
+    },
+    {
+     "label": "DATA",
+     "color": "#F2A24A"
+    },
+    {
+     "label": "RULES",
+     "color": "#7CF29A"
+    },
+    {
+     "label": "FOCUS",
+     "color": "#F2C14E"
+    }
+   ],
+   "text": "From autocomplete to a team.",
+   "start": 241.956,
+   "dur": 16.316
+  },
+  {
+   "type": "outro",
+   "text": "Which bottleneck is yours?|Turn one on this week \ud83d\udc47",
+   "sub": "DEAR CLAUDE",
+   "start": 258.272,
+   "dur": 16.768
+  }
+ ]
+}

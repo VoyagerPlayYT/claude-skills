@@ -1,0 +1,1221 @@
+{
+ "slug": "grow-10cm",
+ "lang": "ru",
+ "duration": "9:00",
+ "title": {
+  "ru": "Что если ты рос на 10 см каждый день?",
+  "en": "What If You Grew 10 cm Every Day?"
+ },
+ "titleCard": {
+  "ru": "ЧТО ЕСЛИ ТЫ РОС НА |10 СМ| КАЖДЫЙ ДЕНЬ?",
+  "en": "WHAT IF YOU GREW |10 CM| EVERY DAY?"
+ },
+ "logline": {
+  "ru": "Обычный 25-летний парень начинает расти на 10 сантиметров в сутки. Баскетбол и слава сменяются тесными дверями, страхом города и больным сердцем, а через тысячу дней единственным местом, где ему не тесно, становится океан.",
+  "en": "An ordinary 25-year-old starts growing ten centimeters a day. Basketball and fame give way to doors that don't fit, a frightened city and a failing heart, until, a thousand days later, the only place with enough room is the ocean."
+ },
+ "speakers": [
+  {
+   "id": "narrator",
+   "name": {
+    "ru": "Рассказчик",
+    "en": "Narrator"
+   },
+   "role": {
+    "ru": "Голос за кадром, ведёт историю во втором лице",
+    "en": "Voice-over, tells the story in second person"
+   },
+   "look": {
+    "ru": "В кадре не появляется",
+    "en": "Never on screen"
+   },
+   "file": "narrator.mp3",
+   "voice": {
+    "ru": {
+     "gender": "мужской",
+     "age": "28–35 лет",
+     "timbre": "низкий, бархатный, с лёгкой хрипотцой",
+     "pace": "медленный, ~110 слов/мин, паузы 0,7–1,5 с между фразами",
+     "intonation": "ровная, доверительная, понижение в конце фраз, без дикторской торжественности",
+     "mood": "в начале спокойный и любопытный, в середине тревожный, в финале тёплый и грустный",
+     "accent": "чистый русский, мягкая дикция",
+     "delivery": "близко к микрофону, вполголоса, как рассказ другу ночью",
+     "prompt": "Мужской голос, около 30 лет, низкий бархатный тембр с лёгкой хрипотцой. Говорит медленно и доверительно, близко к микрофону, почти вполголоса, с длинными паузами между короткими фразами. Интонация ровная, к концу фраз понижается; настроение спокойное, местами тревожное, в финале тёплое и грустное. Чистый русский язык, студийное качество, без эха."
+    },
+    "en": {
+     "gender": "male",
+     "age": "28–35",
+     "timbre": "deep, velvety, slightly husky",
+     "pace": "slow, ~120 wpm, 0.7–1.5 s pauses between sentences",
+     "intonation": "even and intimate, falling at the end of phrases, no announcer drama",
+     "mood": "calm and curious at first, uneasy in the middle, warm and melancholic at the end",
+     "accent": "neutral American, soft articulation",
+     "delivery": "close-mic, low voice, like telling a friend a story late at night",
+     "prompt": "A 30-year-old American man with a deep, velvety, slightly husky voice. He speaks slowly and intimately, close to the mic, almost under his breath, leaving long pauses between short sentences. Even, falling intonation: calm and curious at first, uneasy later, warm and melancholic by the end. Cinematic documentary narrator, studio quality, no reverb."
+    }
+   }
+  },
+  {
+   "id": "mom",
+   "name": {
+    "ru": "Мама",
+    "en": "Mom"
+   },
+   "role": {
+    "ru": "Мама героя, отмечает его рост на косяке двери",
+    "en": "The hero's mother, marks his height on the doorframe"
+   },
+   "look": {
+    "ru": "Невысокая, бордовый кардиган, волосы в пучок, очки",
+    "en": "Short, burgundy cardigan, hair in a bun, glasses"
+   },
+   "file": "mom.mp3",
+   "voice": {
+    "ru": {
+     "gender": "женский",
+     "age": "50–58 лет",
+     "timbre": "тёплый, средней высоты, чуть надтреснутый",
+     "pace": "средний, ~120 слов/мин, паузы перед важными словами",
+     "intonation": "мягкая, заботливая, с улыбкой в голосе, местами дрожит",
+     "mood": "сначала весёлое удивление, потом тревога, которую она прячет, в финале нежность сквозь слёзы",
+     "accent": "чистый русский, домашняя разговорная речь",
+     "delivery": "тихо, по-домашнему, как разговор на кухне",
+     "prompt": "Женский голос, 55 лет, тёплый тембр средней высоты, чуть надтреснутый. Говорит мягко и заботливо, с улыбкой в голосе, в эмоциональных местах голос слегка дрожит. Настроение: весёлое удивление, затем спрятанная тревога, в финале нежность сквозь слёзы. Домашняя разговорная русская речь, тихо, близко к микрофону, студийное качество."
+    },
+    "en": {
+     "gender": "female",
+     "age": "50–58",
+     "timbre": "warm, mid-pitched, slightly worn",
+     "pace": "moderate, ~125 wpm, small pauses before key words",
+     "intonation": "soft and caring, a smile in the voice, trembles at emotional moments",
+     "mood": "amused surprise, then worry she tries to hide, tender through tears at the end",
+     "accent": "warm Midwestern American",
+     "delivery": "quiet and homely, like talking at the kitchen table",
+     "prompt": "A 55-year-old American mother with a warm, mid-pitched, slightly worn voice. Soft and caring, with a smile you can hear; her voice trembles a little at emotional moments. Starts amused, then hides her worry, and ends tender and teary. Quiet, homely, kitchen-table delivery, close-mic, studio quality."
+    }
+   }
+  },
+  {
+   "id": "max",
+   "name": {
+    "ru": "Макс",
+    "en": "Max"
+   },
+   "role": {
+    "ru": "Лучший друг, снимает героя на телефон",
+    "en": "Best friend, films the hero on his phone"
+   },
+   "look": {
+    "ru": "Худой, голубая бейсболка, белая футболка, баскетбольный мяч",
+    "en": "Skinny, light-blue cap, white T-shirt, basketball"
+   },
+   "file": "max.mp3",
+   "voice": {
+    "ru": {
+     "gender": "мужской",
+     "age": "22–27 лет",
+     "timbre": "средне-высокий, звонкий, живой",
+     "pace": "быстрый, ~150 слов/мин, короткие паузы",
+     "intonation": "энергичная, с шутливыми подъёмами в конце фраз",
+     "mood": "в начале восторг и бравада, потом неловкость и вина, в конце искренность",
+     "accent": "молодёжная разговорная русская речь",
+     "delivery": "на площадке громко, с уличным эхом; на ладони героя тихо и неловко",
+     "prompt": "Мужской голос, 24 года, звонкий живой тембр средней высоты. Говорит быстро и энергично, с шутливыми подъёмами интонации. В начале восторг и бравада, позже неловкость и чувство вины, в конце искренность. Молодёжная разговорная русская речь, студийное качество."
+    },
+    "en": {
+     "gender": "male",
+     "age": "22–27",
+     "timbre": "bright, lively, mid-high",
+     "pace": "fast, ~155 wpm, short pauses",
+     "intonation": "energetic, playful upward inflections",
+     "mood": "thrilled and cocky at first, then awkward and guilty, sincere at the end",
+     "accent": "casual West Coast American",
+     "delivery": "loud outdoors with court echo early on; quiet and awkward later",
+     "prompt": "A 24-year-old American guy with a bright, lively, mid-high voice. Fast and energetic with playful upward inflections. Thrilled and cocky at first, later awkward and guilty, finally sincere. Casual West Coast speech, studio quality."
+    }
+   }
+  },
+  {
+   "id": "doctor",
+   "name": {
+    "ru": "Доктор Орлова",
+    "en": "Dr. Orlova"
+   },
+   "role": {
+    "ru": "Врач, потом руководитель научной группы",
+    "en": "Doctor, later head of the research team"
+   },
+   "look": {
+    "ru": "Высокая, белый халат, гладкий хвост, планшет в руке",
+    "en": "Tall, white coat, sleek ponytail, tablet in hand"
+   },
+   "file": "doctor.mp3",
+   "voice": {
+    "ru": {
+     "gender": "женский",
+     "age": "40–48 лет",
+     "timbre": "низковатый, сухой, чистый",
+     "pace": "размеренный, ~115 слов/мин, паузы перед диагнозами",
+     "intonation": "сдержанная и точная, без лишних эмоций",
+     "mood": "профессиональное спокойствие, затем растерянность, в конце тихая усталость и сочувствие",
+     "accent": "чистый русский, чёткая дикция",
+     "delivery": "тихо, в больничной тишине, близко к микрофону",
+     "prompt": "Женский голос, 45 лет, низковатый сухой чистый тембр. Говорит размеренно и точно, делает паузы перед важными словами. Профессиональное спокойствие, за которым постепенно проступают растерянность, усталость и сочувствие. Чистый русский язык, чёткая дикция, тихая подача, студийное качество."
+    },
+    "en": {
+     "gender": "female",
+     "age": "40–48",
+     "timbre": "low-ish, dry, clear",
+     "pace": "measured, ~120 wpm, pauses before bad news",
+     "intonation": "restrained and precise",
+     "mood": "professional calm, then uncertainty, finally quiet exhaustion and sympathy",
+     "accent": "light British (RP), crisp diction",
+     "delivery": "quiet, hospital-room hush, close-mic",
+     "prompt": "A 45-year-old British woman doctor with a low, dry, clear voice. Measured and precise, pausing before bad news. Professional calm that slowly gives way to uncertainty, exhaustion and quiet sympathy. Crisp RP diction, quiet delivery, studio quality."
+    }
+   }
+  },
+  {
+   "id": "anchor",
+   "name": {
+    "ru": "Ведущий новостей",
+    "en": "News Anchor"
+   },
+   "role": {
+    "ru": "Голос из телевизора, реакция мира",
+    "en": "Voice from the TV, the world's reaction"
+   },
+   "look": {
+    "ru": "Только на экране телевизора: серый пиджак, галстук",
+    "en": "Only on a TV screen: grey suit, tie"
+   },
+   "file": "anchor.mp3",
+   "voice": {
+    "ru": {
+     "gender": "мужской",
+     "age": "40–50 лет",
+     "timbre": "поставленный, звучный, средне-низкий",
+     "pace": "чёткий, ~140 слов/мин, ровные паузы",
+     "intonation": "новостная, ударения на цифрах, нейтральная",
+     "mood": "деловой и нейтральный; в последних выпусках сдержанное волнение",
+     "accent": "эталонная дикторская русская речь",
+     "delivery": "телевизионная подача, как будто звучит из динамика",
+     "prompt": "Мужской голос, 45 лет, поставленный звучный тембр средне-низкой высоты. Классическая подача ведущего новостей: чётко, ровно, с ударениями на цифрах. Нейтральный деловой тон, в последних выпусках слышно сдержанное волнение. Эталонная дикторская русская речь, студийное качество."
+    },
+    "en": {
+     "gender": "male",
+     "age": "40–50",
+     "timbre": "polished, resonant, mid-low",
+     "pace": "crisp, ~150 wpm, even pauses",
+     "intonation": "broadcast news cadence, stress on numbers",
+     "mood": "neutral and businesslike; restrained emotion in the final reports",
+     "accent": "General American broadcast",
+     "delivery": "TV news read, as if heard through a television speaker",
+     "prompt": "A 45-year-old American TV news anchor with a polished, resonant, mid-low voice. Crisp broadcast cadence with stress on the numbers. Neutral and businesslike, with restrained emotion in the final reports. Studio quality."
+    }
+   }
+  }
+ ],
+ "hero": {
+  "ru": "Ты — главный герой, без голоса. Чёрный силуэт, оранжевая толстовка с капюшоном и тёмные джинсы на весь ролик, тёплый контровой свет.",
+  "en": "You are the silent hero. Black silhouette, orange hoodie and dark jeans for the whole film, warm rim light."
+ },
+ "scenes": [
+  {
+   "id": "S01",
+   "time": "0:00–0:04",
+   "part": "Хук",
+   "hud": "",
+   "frame": "Экстремальный крупный план: огромный глаз заглядывает в окно двенадцатого этажа. Внутри девочка роняет ложку.",
+   "shot": "ЭКП, изнутри квартиры наружу",
+   "light": "Ночь, тёплый свет кухни, холодный лунный контровой на глазу",
+   "action": "Зрачок сужается, ложка падает",
+   "sound": "Сердцебиение, удар на склейке, звон ложки",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Ты заглядываешь в окно двенадцатого этажа.",
+     "en": "You're looking into a twelfth-floor window.",
+     "sp": "narrator"
+    }
+   ],
+   "name": "Хук: Экстремальный крупный план: огромный глаз заглядывает в окно",
+   "pad": [
+    0.2,
+    0.25
+   ]
+  },
+  {
+   "id": "S02",
+   "time": "0:04–0:08",
+   "part": "Хук",
+   "hud": "",
+   "frame": "Деталь: рулетка на асфальте тянется вверх, цифры мелькают 30… 34… 38 м.",
+   "shot": "Деталь снизу вверх, проводка по ленте",
+   "light": "Фонарь, оранжевый блик на ленте",
+   "action": "Лента разматывается, фокус-кольцо на цифре 38,3",
+   "sound": "Треск рулетки, свуш",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Стоя на земле.",
+     "en": "From the ground.",
+     "tone": {
+      "ru": "после паузы, тихо",
+      "en": "after a beat, quietly"
+     },
+     "sp": "narrator"
+    }
+   ],
+   "name": "Хук: Деталь: рулетка на асфальте тянется вверх, цифры мелькают 30",
+   "pad": [
+    0.15,
+    0.25
+   ]
+  },
+  {
+   "id": "S03",
+   "time": "0:08–0:15",
+   "part": "Хук",
+   "hud": "",
+   "frame": "Общий план снизу: силуэт гиганта среди многоэтажек, вертолёт с прожектором.",
+   "shot": "Нижний ракурс, медленный наезд",
+   "light": "Луч прожектора, окна домов, контровой тёплый",
+   "action": "Гигант медленно поворачивает голову к камере",
+   "sound": "Вертолёт, низкий гул, нарастание",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Каждый день. Без выходных.",
+     "en": "Every single day. No days off.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "И завтра ты станешь ещё на десять сантиметров выше.",
+     "en": "And tomorrow, you'll be ten centimeters taller.",
+     "hold": 1,
+     "sp": "narrator"
+    }
+   ],
+   "name": "Хук: Общий план снизу: силуэт гиганта среди многоэтажек, вертолёт",
+   "pad": [
+    0.2,
+    0.6
+   ]
+  },
+  {
+   "id": "S04",
+   "time": "0:15–0:19",
+   "part": "Титул",
+   "hud": "",
+   "frame": "Титул на тёмном фоне с тёплым свечением, «10 СМ» выделено.",
+   "shot": "Титульная карта",
+   "light": "Тёплое свечение за текстом",
+   "action": "Влетает с ударом за 0,3 с, уходит размытием",
+   "sound": "Удар, хвост реверберации",
+   "lines": [],
+   "name": "Титул: Титул на тёмном фоне с тёплым свечением, «10 СМ» выделено",
+   "pad": [
+    0.9,
+    1.1
+   ]
+  },
+  {
+   "id": "S05",
+   "time": "0:19–0:40",
+   "part": "Глава 1",
+   "hud": "ДЕНЬ 1 · 190 СМ",
+   "frame": "Коридор квартиры. Дверной косяк с детскими отметками карандашом. Мама на цыпочках ставит новую черту.",
+   "shot": "Деталь отметок → средний план из-за плеча мамы",
+   "light": "Утро, тёплая лампа в коридоре, контровой из окна кухни",
+   "action": "Карандаш ползёт выше всех детских отметок, мама удивлённо смотрит вверх",
+   "sound": "Скрип карандаша, тиканье часов, утренний эмбиент",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Всё начинается с дверного косяка. Мама с детства отмечала на нём твой рост.",
+     "en": "It all starts with a doorframe. Mom has marked your height on it since you were little.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "mom",
+     "ru": "Сто девяносто? Тебе двадцать пять. Ты перестал расти ещё в школе.",
+     "en": "A hundred and ninety? You're twenty-five. You stopped growing back in school.",
+     "tone": {
+      "ru": "удивлённо, со смешком",
+      "en": "surprised, chuckling"
+     },
+     "sp": "mom"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Ты смеёшься. Наверное, карандаш соскользнул.",
+     "en": "You laugh. The pencil must have slipped.",
+     "hold": 1.5,
+     "sp": "narrator"
+    }
+   ],
+   "name": "Глава 1: Коридор квартиры",
+   "pad": [
+    1.5,
+    0.6
+   ]
+  },
+  {
+   "id": "S06",
+   "time": "0:40–0:58",
+   "part": "Глава 1",
+   "hud": "ДЕНЬ 3 · 210 СМ",
+   "frame": "Баскетбольная площадка вечером под фонарём. Макс пасует, герой кладёт мяч в кольцо, не отрываясь от земли.",
+   "shot": "Общий план → медленно сверху, POV-кадр с телефона Макса",
+   "light": "Фонарь с конусом света, сумерки, мошки в луче",
+   "action": "Пас, бросок без прыжка, Макс хватается за голову и снимает",
+   "sound": "Удары мяча, сетка, шаги по асфальту",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Через три дня тебе больше не нужно прыгать.",
+     "en": "Three days later, you don't need to jump anymore.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "max",
+     "ru": "Ты даже не прыгнул! Ты просто положил мяч в кольцо!",
+     "en": "You didn't even jump! You just put the ball in the hoop!",
+     "tone": {
+      "ru": "кричит в восторге",
+      "en": "yelling, thrilled"
+     },
+     "sp": "max"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Макс снимает всё на телефон. Ты чувствуешь себя суперзвездой. Пока.",
+     "en": "Max films everything. You feel like a superstar. For now.",
+     "sp": "narrator"
+    }
+   ],
+   "name": "Глава 1: Баскетбольная площадка вечером под фонарём",
+   "pad": [
+    1.0,
+    0.6
+   ]
+  },
+  {
+   "id": "S07",
+   "time": "0:58–1:18",
+   "part": "Глава 1",
+   "hud": "ДЕНЬ 5 · 2,3 М",
+   "frame": "Кухня. Мама за старой швейной машинкой, на столе распоротые джинсы и рулон ткани. Герой сидит на полу, колени у подбородка.",
+   "shot": "Деталь иглы машинки → средний план мамы → герой на полу",
+   "light": "Тёплая настольная лампа, вечер за окном",
+   "action": "Мама отмеряет сантиметром, строчит, протягивает удлинённые джинсы",
+   "sound": "Стрёкот машинки, ножницы, чайник",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "На пятый день джинсы становятся шортами. Рукава толстовки заканчиваются у локтей. Мама достаёт швейную машинку, которую не трогала двадцать лет.",
+     "en": "By day five, your jeans are shorts. Your hoodie sleeves stop at your elbows. Mom pulls out the sewing machine she hasn't touched in twenty years.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "mom",
+     "ru": "Сантиметр туда, сантиметр сюда. Я тебе сразу на неделю вперёд пришью.",
+     "en": "A centimeter here, a centimeter there. I'll sew you a week ahead.",
+     "tone": {
+      "ru": "бодро, с иголками в зубах",
+      "en": "cheerfully, pins in her mouth"
+     },
+     "sp": "mom"
+    }
+   ],
+   "name": "Глава 1: Кухня",
+   "pad": [
+    0.8,
+    0.6
+   ]
+  },
+  {
+   "id": "S08",
+   "time": "1:18–1:38",
+   "part": "Глава 1",
+   "hud": "ДЕНЬ 7 · 2,5 М",
+   "frame": "Квартира становится тесной: люстра у лица, дверной проём по плечи, ноги свисают с кровати.",
+   "shot": "Сверху на кровать → из-за плеча в проёме → деталь люстры",
+   "light": "Вечер, люстра раскачивается, тени гуляют по стенам",
+   "action": "Удар лбом о люстру, проход в дверь боком, мама в проёме кухни",
+   "sound": "Звон люстры, скрип кровати, глухой удар",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Седьмой день. Квартира становится кукольной. Ты бьёшься лбом о люстру. В дверь проходишь боком и на полусогнутых. Кровать заканчивается у тебя под коленями.",
+     "en": "Day seven. Your apartment turns into a dollhouse. You hit your head on the light. You squeeze through doors sideways, knees bent. Your bed ends at the back of your knees.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "mom",
+     "ru": "Я записала тебя к врачу. На завтра. И не спорь.",
+     "en": "I booked you a doctor. Tomorrow. Don't argue.",
+     "tone": {
+      "ru": "тревожно, стараясь говорить спокойно",
+      "en": "worried, trying to stay calm"
+     },
+     "sp": "mom"
+    }
+   ],
+   "name": "Глава 1: Квартира становится тесной: люстра у лица, дверной проём по ",
+   "pad": [
+    0.8,
+    0.5
+   ]
+  },
+  {
+   "id": "S09",
+   "time": "1:38–1:58",
+   "part": "Глава 1",
+   "hud": "ДЕНЬ 8 · 2,6 М",
+   "frame": "Кабинет врача. Герой сидит на полу, голова выше шкафов. Доктор Орлова у светового короба с рентгеном.",
+   "shot": "Деталь рентгена → крупный план лица доктора → общий",
+   "light": "Холодный свет короба, жалюзи, синий контровой",
+   "action": "Доктор долго смотрит на снимок, опускает руку",
+   "sound": "Гул лампы, тиканье, тишина перед репликой",
+   "lines": [
+    {
+     "speaker": "doctor",
+     "ru": "Растут все кости. Одновременно. Сердце тоже.",
+     "en": "All of your bones are growing. At the same time. Your heart too.",
+     "tone": {
+      "ru": "ровно, глядя в снимок",
+      "en": "flatly, studying the X-ray"
+     },
+     "sp": "doctor"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Ты ждёшь, что она скажет, когда это закончится.",
+     "en": "You wait for her to tell you when it stops.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "doctor",
+     "ru": "Я не знаю, как это остановить. Я даже не знаю, почему это началось.",
+     "en": "I don't know how to stop it. I don't even know why it started.",
+     "tone": {
+      "ru": "осторожно, после паузы",
+      "en": "carefully, after a pause"
+     },
+     "hold": 2,
+     "sp": "doctor"
+    }
+   ],
+   "name": "Глава 1: Кабинет врача",
+   "pad": [
+    1.0,
+    0.6
+   ]
+  },
+  {
+   "id": "S10",
+   "time": "1:58–2:15",
+   "part": "Глава 1",
+   "hud": "ДЕНЬ 10 · 2,8 М",
+   "frame": "Спальня ночью. Герой лежит на матрасах на полу, ноги в коридоре. Глаза открыты.",
+   "shot": "ЭКП открытого глаза → сверху на всю фигуру",
+   "light": "Лунный свет из окна, полосы жалюзи, холодный контровой",
+   "action": "Пальцы медленно сжимаются, слышно щелчки суставов",
+   "sound": "Тишина, тихие щелчки, далёкая электричка",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Ночью ты не можешь уснуть. Ты слышишь, как тихо щёлкают суставы. Как будто внутри тебя кто-то медленно раздвигает стены. Утром матрас снова становится короче.",
+     "en": "At night you can't sleep. You hear your joints quietly clicking. As if someone inside you is slowly pushing the walls apart. By morning, the mattress is shorter again.",
+     "tone": {
+      "ru": "тихо, почти шёпотом",
+      "en": "softly, almost a whisper"
+     },
+     "hold": 1.5,
+     "sp": "narrator"
+    }
+   ],
+   "name": "Глава 1: Спальня ночью",
+   "pad": [
+    1.2,
+    0.6
+   ]
+  },
+  {
+   "id": "S11",
+   "time": "2:15–2:31",
+   "part": "Глава 2",
+   "hud": "ДЕНЬ 14 · 3,2 М",
+   "frame": "Остановка вечером. Двери автобуса закрываются перед героем. Люди фотографируют со вспышками.",
+   "shot": "Из салона автобуса через стекло",
+   "light": "Холодный свет остановки, вспышки телефонов",
+   "action": "Двери шипят и закрываются, автобус уезжает",
+   "sound": "Шипение дверей, щелчки камер, шум улицы",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Две недели. В автобус ты больше не помещаешься. Люди на остановке фотографируют тебя, как памятник.",
+     "en": "Two weeks. You no longer fit on the bus. People at the stop take pictures of you like you're a monument.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Водитель смотрит на тебя долго. А потом просто закрывает двери.",
+     "en": "The driver stares at you for a long moment. Then he just closes the doors.",
+     "sp": "narrator"
+    }
+   ],
+   "name": "Глава 2: Остановка вечером",
+   "pad": [
+    1.0,
+    0.5
+   ]
+  },
+  {
+   "id": "S12",
+   "time": "2:31–2:38",
+   "part": "Глава 2",
+   "hud": "",
+   "frame": "Деталь: экран телефона, видео Макса, счётчик просмотров 12 тыс. → 4 млн.",
+   "shot": "Деталь экрана, лёгкий наезд",
+   "light": "Свечение экрана в темноте",
+   "action": "Цифры крутятся, фокус-кольцо на «4 млн»",
+   "sound": "Уведомления одно за другим, ускоряются",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "К вечеру видео Макса набирает четыре миллиона просмотров.",
+     "en": "By evening, Max's video has four million views.",
+     "sp": "narrator"
+    }
+   ],
+   "name": "Глава 2: Деталь: экран телефона, видео Макса, счётчик просмотров 12 т",
+   "pad": [
+    0.6,
+    0.6
+   ]
+  },
+  {
+   "id": "S13",
+   "time": "2:38–2:56",
+   "part": "Глава 2",
+   "hud": "",
+   "frame": "Кухня ночью. На телевизоре выпуск новостей с кадром героя. Мама за столом.",
+   "shot": "Через плечо мамы на экран → крупный план её рук",
+   "light": "Синий свет телевизора, тёплая лампа над столом",
+   "action": "Мама берёт пульт и выключает телевизор, кухня темнеет",
+   "sound": "Звук из динамика ТВ, щелчок, тишина, холодильник",
+   "lines": [
+    {
+     "speaker": "anchor",
+     "ru": "Двадцатипятилетний житель города растёт на десять сантиметров в сутки. Врачи не могут объяснить это явление.",
+     "en": "A twenty-five-year-old local man is growing ten centimeters a day. Doctors cannot explain it.",
+     "tone": {
+      "ru": "новостная подача, ударение на цифрах",
+      "en": "news delivery, stress on the numbers"
+     },
+     "sp": "anchor"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Мама выключает телевизор.",
+     "en": "Mom turns off the TV.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "mom",
+     "ru": "Ничего. Мы что-нибудь придумаем.",
+     "en": "It's okay. We'll figure something out.",
+     "tone": {
+      "ru": "тихо, уверенно",
+      "en": "quietly, firmly"
+     },
+     "hold": 1,
+     "sp": "mom"
+    }
+   ],
+   "name": "Глава 2: Кухня ночью",
+   "pad": [
+    0.6,
+    0.8
+   ]
+  },
+  {
+   "id": "S14",
+   "time": "2:56–3:12",
+   "part": "Глава 2",
+   "hud": "ДЕНЬ 21 · 3,9 М",
+   "frame": "Офис open space. Герой сидит на полу между сдвинутыми столами, ноутбук на коленях как телефон. Обломки стула.",
+   "shot": "Общий сверху → деталь обломков стула",
+   "light": "Холодные офисные лампы, вечер за окнами",
+   "action": "Коллеги оглядываются, начальник указывает на дверь",
+   "sound": "Хруст стула, клавиатуры, офисный гул",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Три недели. На работе тебе сдвигают два стола в один. Стул ломается в первый же день. Начальник говорит, что ты отвлекаешь коллег. Тебя переводят на удалёнку. Навсегда.",
+     "en": "Three weeks. At work they push two desks together for you. Your chair breaks on day one. Your boss says you're distracting everyone. You're moved to remote work. Permanently.",
+     "sp": "narrator"
+    }
+   ],
+   "name": "Глава 2: Офис open space",
+   "pad": [
+    0.8,
+    0.6
+   ]
+  },
+  {
+   "id": "S15",
+   "time": "3:12–3:41",
+   "part": "Глава 3",
+   "hud": "ДЕНЬ 30 · 4,8 М",
+   "frame": "Двор многоэтажки ночью. Герой сидит под брезентом, голова на уровне второго этажа. Мама несёт кастрюлю, Макс сидит рядом с мячом.",
+   "shot": "Общий двора → средний план мамы с кастрюлей → крупный план ладони героя",
+   "light": "Фонарь во дворе, окна домов, тёплый контровой от кастрюли-пара",
+   "action": "Мама ставит кастрюлю на ладонь, суп исчезает за один глоток; Макс крутит мяч",
+   "sound": "Ночной двор, сверчки, далёкая машина, хлопок брезента",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Месяц. Дома ты больше не живёшь. Ты живёшь во дворе, под брезентом. Каждый вечер мама выносит тебе кастрюлю супа. Для тебя это одна ложка.",
+     "en": "One month. You don't live inside anymore. You live in the yard, under a tarp. Every evening Mom brings you a pot of soup. To you, it's one spoonful.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "max",
+     "ru": "Зато теперь ты точно самый высокий в лиге. Только мяч у тебя размером с апельсин.",
+     "en": "Hey, at least you're the tallest guy in the league now. The ball's just the size of an orange.",
+     "tone": {
+      "ru": "пытается шутить",
+      "en": "trying to joke"
+     },
+     "sp": "max"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Ты улыбаешься. Но Макс приходит всё реже.",
+     "en": "You smile. But Max comes by less and less.",
+     "hold": 1.5,
+     "sp": "narrator"
+    }
+   ],
+   "name": "Глава 3: Двор многоэтажки ночью",
+   "pad": [
+    1.5,
+    0.6
+   ]
+  },
+  {
+   "id": "S16",
+   "time": "3:41–3:56",
+   "part": "Глава 3",
+   "hud": "ДЕНЬ 45 · 6,3 М",
+   "frame": "Двор ночью. Герой лежит на спине, телефон на груди светится. Экран для его пальца меньше почтовой марки.",
+   "shot": "Деталь экрана с комментариями → крупный план лица в свете экрана",
+   "light": "Холодное свечение телефона, окна домов гаснут одно за другим",
+   "action": "Комментарии всплывают, палец переворачивает телефон экраном вниз",
+   "sound": "Звуки уведомлений, потом тишина и ветер",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Ночью ты читаешь комментарии. Фейк. Монстр. Его надо изучать. Ты переворачиваешь телефон экраном вниз. Экран для твоего пальца теперь меньше почтовой марки.",
+     "en": "At night you read the comments. Fake. Monster. Somebody should study it. You turn the phone face down. To your finger, the screen is now smaller than a postage stamp.",
+     "tone": {
+      "ru": "холодно, с паузами между словами",
+      "en": "flat, pausing between the words"
+     },
+     "hold": 1.5,
+     "sp": "narrator"
+    }
+   ],
+   "name": "Глава 3: Двор ночью",
+   "pad": [
+    1.0,
+    0.8
+   ]
+  },
+  {
+   "id": "S17",
+   "time": "3:56–4:25",
+   "part": "Глава 3",
+   "hud": "ДЕНЬ 60 · 7,8 М",
+   "frame": "Старый самолётный ангар. Герой стоит в полный рост. Вокруг учёные, провода, мониторы, датчики на руках.",
+   "shot": "Проводка вдоль провода от пола к лицу героя",
+   "light": "Промышленные прожекторы, пыль в лучах, холодный контровой",
+   "action": "Доктор Орлова с планшетом поднимает голову к герою",
+   "sound": "Гул ангара, писк мониторов, эхо шагов",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Через два месяца тебя перевозят в старый самолётный ангар. Здесь можно стоять. Вокруг учёные, провода и камеры.",
+     "en": "Two months in, they move you into an old aircraft hangar. Here you can stand up. Scientists, cables and cameras all around you.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Тебя взвешивают на грузовых весах. Кровь берут шприцем размером с огнетушитель.",
+     "en": "They weigh you on truck scales. They draw your blood with a syringe the size of a fire extinguisher.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "doctor",
+     "ru": "Когда рост удваивается, вес растёт в восемь раз. Скелет пока держит. Пока.",
+     "en": "When your height doubles, your weight goes up eight times. Your skeleton is holding. For now.",
+     "tone": {
+      "ru": "сухо, по-деловому",
+      "en": "dry, matter-of-fact"
+     },
+     "sp": "doctor"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "«Пока». Теперь ты слышишь это слово каждый день.",
+     "en": "“For now.” You hear those words every day.",
+     "sp": "narrator"
+    }
+   ],
+   "name": "Глава 3: Старый самолётный ангар",
+   "pad": [
+    1.5,
+    0.6
+   ]
+  },
+  {
+   "id": "S18",
+   "time": "4:25–4:53",
+   "part": "Глава 3",
+   "hud": "ДЕНЬ 90 · 10,8 М",
+   "frame": "Ночная трасса. Гигант перешагивает дорогу. Машины тормозят, фары, люди выбегают.",
+   "shot": "Из машины через лобовое → общий сбоку",
+   "light": "Фары, красные стоп-сигналы, луна",
+   "action": "Один шаг через трассу, водитель закрывает лицо руками",
+   "sound": "Тяжёлый шаг с гулом, визг тормозов, крик, сигналы",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Ночью ты выходишь подышать. Один шаг, и ты уже на другой стороне трассы. Машины тормозят. Кто-то кричит. Ты понимаешь: тебя боятся.",
+     "en": "At night you step out for some air. One step, and you're across the highway. Cars slam on their brakes. Someone screams. You realize they're afraid of you.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "anchor",
+     "ru": "Власти просят жителей не приближаться к объекту.",
+     "en": "Authorities urge residents not to approach the subject.",
+     "tone": {
+      "ru": "нейтрально, официально",
+      "en": "neutral, official"
+     },
+     "sp": "anchor"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "К объекту. Не к человеку.",
+     "en": "The subject. Not the person.",
+     "hold": 1.5,
+     "sp": "narrator"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Ты возвращаешься в ангар раньше, чем собирался.",
+     "en": "You head back to the hangar sooner than you planned.",
+     "sp": "narrator"
+    }
+   ],
+   "name": "Глава 3: Ночная трасса",
+   "pad": [
+    1.5,
+    0.8
+   ]
+  },
+  {
+   "id": "S19",
+   "time": "4:53–5:19",
+   "part": "Глава 3",
+   "hud": "ДЕНЬ 120 · 13,8 М",
+   "frame": "Ангар. Внизу за стеклянной перегородкой люди в форме и доктор Орлова. Голова героя у потолочных балок, он слышит каждое слово.",
+   "shot": "Сверху из-под балок вниз на кабинет → крупный план доктора",
+   "light": "Лампы кабинета, тени людей в форме на стекле",
+   "action": "Доктор встаёт из-за стола, военный уходит, хлопнув дверью",
+   "sound": "Приглушённые голоса, хлопок двери, гул ангара",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Однажды в ангар приезжают люди в форме. Они долго говорят с доктором Орловой за закрытой дверью.",
+     "en": "One day, people in uniform arrive at the hangar. They talk with Dr. Orlova behind a closed door for a long time.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "doctor",
+     "ru": "Он не оружие. Он мой пациент. И пока я здесь, его никто никуда не отправит.",
+     "en": "He is not a weapon. He is my patient. And as long as I'm here, nobody is sending him anywhere.",
+     "tone": {
+      "ru": "жёстко, вполголоса",
+      "en": "firm, low voice"
+     },
+     "sp": "doctor"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Ты слышишь каждое слово. Для твоих ушей стены ангара тоньше бумаги.",
+     "en": "You hear every word. To your ears, the hangar walls are thinner than paper.",
+     "hold": 1,
+     "sp": "narrator"
+    }
+   ],
+   "name": "Глава 3: Ангар",
+   "pad": [
+    1.0,
+    0.6
+   ]
+  },
+  {
+   "id": "S20",
+   "time": "5:19–5:57",
+   "part": "Глава 4",
+   "hud": "ДЕНЬ 150 · 16,8 М",
+   "frame": "Горит высотка. Пожарные лестницы не достают до верха. Гигант подставляет ладонь к балкону, люди переходят на неё.",
+   "shot": "Общий с крыши соседнего дома → из-за плеча людей на балконе → деталь ладони",
+   "light": "Оранжевое зарево, дым, мигалки, тёплый контровой от огня",
+   "action": "Ладонь у балкона, люди шагают, счётчик спасённых 1 → 5 → 14",
+   "sound": "Треск огня, сирены, кашель, напряжённый пульс",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Сто пятьдесят дней. Ночью в соседнем районе горит высотка. Пожарные лестницы не достают до верхних этажей. А ты достаёшь.",
+     "en": "Day one hundred fifty. A high-rise is burning across town. The fire ladders can't reach the top floors. But you can.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Ты подставляешь ладонь к балкону. Люди шагают на неё, как на плот. Один. Пятеро. Четырнадцать.",
+     "en": "You hold your palm up to a balcony. People step onto it like a raft. One. Five. Fourteen.",
+     "tone": {
+      "ru": "напряжённо, нарастая",
+      "en": "tense, building"
+     },
+     "sp": "narrator"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Жар обжигает пальцы. Ты не убираешь руку, пока на балконе никого не остаётся.",
+     "en": "The heat burns your fingers. You don't pull your hand away until the balcony is empty.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "anchor",
+     "ru": "Этой ночью он спас четырнадцать человек.",
+     "en": "Tonight, he saved fourteen people.",
+     "tone": {
+      "ru": "сдержанное волнение",
+      "en": "restrained excitement"
+     },
+     "sp": "anchor"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Утром у ангара лежат цветы. И детские рисунки. На них ты улыбаешься.",
+     "en": "In the morning, there are flowers outside the hangar. And children's drawings. In them, you're smiling.",
+     "sp": "narrator"
+    }
+   ],
+   "name": "Глава 4: Горит высотка",
+   "pad": [
+    1.5,
+    0.8
+   ]
+  },
+  {
+   "id": "S21",
+   "time": "5:57–6:37",
+   "part": "Глава 4",
+   "hud": "ДЕНЬ 200 · 21,8 М",
+   "frame": "Пустой стадион ночью. Гигант спит на поле, свернувшись, ноги на трибунах. Внизу маленькая фигура Макса.",
+   "shot": "Сверху на стадион → снизу от Макса → средний план ладони с Максом",
+   "light": "Прожекторы стадиона, туман, холодный контровой",
+   "action": "Макс кричит, ладонь опускается, он забирается и садится",
+   "sound": "Эхо стадиона, ветер, голос Макса с эхом",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Двести дней. Твой дом теперь стадион. Ты спишь на поле, свернувшись, а ноги всё равно лежат на трибунах.",
+     "en": "Day two hundred. Your home is a stadium now. You sleep curled up on the field, and your feet still rest on the stands.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "max",
+     "ru": "Эй! Ты меня слышишь? Это я, Макс!",
+     "en": "Hey! Can you hear me? It's me, Max!",
+     "tone": {
+      "ru": "кричит снизу, срывая голос",
+      "en": "shouting up, voice cracking"
+     },
+     "sp": "max"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Ты опускаешь ладонь. Он забирается на неё.",
+     "en": "You lower your hand. He climbs on.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "max",
+     "ru": "Прости, что пропал. Я не знал, что тебе сказать.",
+     "en": "Sorry I disappeared. I didn't know what to say to you.",
+     "tone": {
+      "ru": "смущённо, тихо",
+      "en": "embarrassed, quietly"
+     },
+     "sp": "max"
+    },
+    {
+     "speaker": "max",
+     "ru": "Помнишь, ты говорил, что в баскетболе главное — рост? Я тогда смеялся.",
+     "en": "Remember when you said height is everything in basketball? I laughed at you.",
+     "tone": {
+      "ru": "с грустной улыбкой",
+      "en": "with a sad smile"
+     },
+     "sp": "max"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Ты тоже не знаешь. Вы просто сидите. Как раньше, на площадке.",
+     "en": "You don't either. You just sit there. Like back on the court.",
+     "hold": 2,
+     "sp": "narrator"
+    }
+   ],
+   "name": "Глава 4: Пустой стадион ночью",
+   "pad": [
+    1.5,
+    1.0
+   ]
+  },
+  {
+   "id": "S22",
+   "time": "6:37–7:11",
+   "part": "Кульминация",
+   "hud": "ДЕНЬ 365 · 38,3 М",
+   "frame": "Двенадцатиэтажка, в которой вырос герой. Его лицо у окна верхнего этажа. Мама открывает окно и ставит на подоконник торт со свечой.",
+   "shot": "ЭКП глаза у окна (рифма с хуком) → из квартиры на маму и лицо героя",
+   "light": "Тёплое окно, свеча, ночной город, розовый контровой",
+   "action": "Мама задувает свечу за него, герой берёт торт двумя пальцами",
+   "sound": "Тихое пианино, шорох ветра, щелчок рамы",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Год. Ты выше дома, в котором вырос. Ты находишь своё окно. В нём горит свет.",
+     "en": "One year. You're taller than the building you grew up in. You find your window. The light is on.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Мама стоит на подоконнике на цыпочках. Как когда-то у дверного косяка.",
+     "en": "Mom stands on tiptoe on the windowsill. Just like she used to at the doorframe.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "mom",
+     "ru": "С днём рождения, сынок. Я испекла торт. Тебе на один зуб, но всё-таки.",
+     "en": "Happy birthday, sweetheart. I baked you a cake. It's one bite for you, but still.",
+     "tone": {
+      "ru": "сдерживая слёзы, улыбаясь",
+      "en": "holding back tears, smiling"
+     },
+     "sp": "mom"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Ты берёшь его двумя пальцами. Самый маленький и самый вкусный торт в твоей жизни.",
+     "en": "You pick it up between two fingers. The smallest, best cake of your life.",
+     "hold": 1.5,
+     "sp": "narrator"
+    }
+   ],
+   "name": "Кульминация: Двенадцатиэтажка, в которой вырос герой",
+   "pad": [
+    1.5,
+    0.8
+   ]
+  },
+  {
+   "id": "S23",
+   "time": "7:11–7:28",
+   "part": "Кульминация",
+   "hud": "ДЕНЬ 600 · 61,8 М",
+   "frame": "Рассвет над городом. Гигант стоит за окраиной, выше телебашни. Самолёт делает крюк в стороне, колонна грузовиков с едой тянется к нему.",
+   "shot": "Общий из окна поезда в соседнем городе → снизу на колени гиганта",
+   "light": "Рассвет, розовое небо, контровой розовый",
+   "action": "Гигант медленно садится, держась за колено",
+   "sound": "Гул самолёта, колонна грузовиков, низкий скрип суставов",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Шестьсот дней. Тебя видно из соседнего города. Самолёты облетают тебя стороной. За день ты съедаешь столько, сколько большая школа за год. И каждое утро просыпаешься от боли в коленях.",
+     "en": "Day six hundred. You can be seen from the next city. Planes fly around you. Every day you eat as much as a big school does in a year. And every morning, your knees wake you up with pain.",
+     "sp": "narrator"
+    }
+   ],
+   "name": "Кульминация: Рассвет над городом",
+   "pad": [
+    1.5,
+    0.8
+   ]
+  },
+  {
+   "id": "S24",
+   "time": "7:28–7:52",
+   "part": "Кульминация",
+   "hud": "",
+   "frame": "Палатка учёных. Монитор с кривой сердечного ритма, рядом доктор Орлова.",
+   "shot": "Деталь монитора → крупный план доктора",
+   "light": "Зелёный свет монитора, полутьма",
+   "action": "Пульс на мониторе сбивается, доктор снимает очки",
+   "sound": "Писк монитора, тяжёлое сердцебиение издалека",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Ночью ты слышишь своё сердце. Оно стучит, как барабан в пустом зале. Медленно. Тяжело.",
+     "en": "At night you can hear your own heart. It pounds like a drum in an empty hall. Slow. Heavy.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "doctor",
+     "ru": "Сердце не справляется. Чем вы выше, тем труднее ему качать кровь. Если рост не остановится…",
+     "en": "Your heart can't keep up. The taller you get, the harder it has to pump. If the growth doesn't stop…",
+     "tone": {
+      "ru": "тихо, устало",
+      "en": "softly, exhausted"
+     },
+     "sp": "doctor"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Она не договаривает. Ей и не нужно.",
+     "en": "She doesn't finish. She doesn't have to.",
+     "hold": 1.5,
+     "sp": "narrator"
+    }
+   ],
+   "name": "Кульминация: Палатка учёных",
+   "pad": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "S25",
+   "time": "7:52–8:22",
+   "part": "Кульминация",
+   "hud": "ДЕНЬ 1000 · 101,8 М",
+   "frame": "Берег океана ночью. Тысячи людей с фонариками. Гигант заходит в воду, вода по пояс.",
+   "shot": "Сверху над толпой → общий план с воды",
+   "light": "Луна, лунная дорожка, тысячи огоньков, холодный контровой",
+   "action": "Тяжёлые шаги в воду, волны от ног, гигант машет толпе",
+   "sound": "Прибой, гул толпы, нарастающая музыка, затем тишина",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Тысяча дней. Каждый твой шаг — землетрясение. Учёные находят единственный выход. Океан. Вода держит тело, и сердцу становится легче.",
+     "en": "Day one thousand. Every step you take is an earthquake. Scientists find only one way out. The ocean. Water holds your body, and your heart can rest.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "anchor",
+     "ru": "Сегодня ночью самый высокий человек на Земле покидает сушу.",
+     "en": "Tonight, the tallest man on Earth leaves dry land.",
+     "tone": {
+      "ru": "торжественно, но тихо",
+      "en": "solemn, but quiet"
+     },
+     "sp": "anchor"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Корабли идут рядом с тобой, как светлячки.",
+     "en": "Ships sail beside you like fireflies.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "На берег приходят тысячи людей с фонариками. Ты больше не объект. Ты машешь им, как друзьям.",
+     "en": "Thousands come to the shore with flashlights. You're not the subject anymore. You wave to them like old friends.",
+     "sp": "narrator"
+    }
+   ],
+   "name": "Кульминация: Берег океана ночью",
+   "pad": [
+    2.0,
+    1.0
+   ]
+  },
+  {
+   "id": "S26",
+   "time": "8:22–8:49",
+   "part": "Финал",
+   "hud": "",
+   "frame": "Гигант лежит на воде. Рядом с его ладонью маленький катер, в нём мама с карандашом. Она проводит черту на его пальце.",
+   "shot": "Деталь карандаша на пальце (рифма с косяком) → сверху: гигант на воде под звёздами",
+   "light": "Звёзды, луна, фонарь на катере, тёплый контровой на маме",
+   "action": "Мама рисует черту, камера медленно уходит вверх",
+   "sound": "Тихие волны, скрип карандаша, одна нота пианино",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "Мама подплывает к тебе на маленьком катере. В руке у неё тот самый карандаш.",
+     "en": "Mom comes out to you on a little boat. She's holding that same pencil.",
+     "sp": "narrator"
+    },
+    {
+     "speaker": "mom",
+     "ru": "Сто один метр восемьдесят. Я буду отмечать дальше. Ты только приплывай.",
+     "en": "One hundred one meters, eighty. I'll keep marking it. Just keep swimming back to me.",
+     "tone": {
+      "ru": "шёпотом, нежно",
+      "en": "whispering, tender"
+     },
+     "sp": "mom"
+    },
+    {
+     "speaker": "narrator",
+     "ru": "Ты ложишься на воду. Над тобой звёзды. Впервые за тысячу дней тебе не тесно.",
+     "en": "You lie back on the water. Stars above you. For the first time in a thousand days, you have room.",
+     "hold": 3,
+     "sp": "narrator"
+    }
+   ],
+   "name": "Финал: Гигант лежит на воде",
+   "pad": [
+    1.5,
+    2.5
+   ]
+  },
+  {
+   "id": "S27",
+   "time": "8:49–9:00",
+   "part": "Вопрос зрителю",
+   "hud": "",
+   "frame": "Затемнение. Маленький силуэт на фоне огромного звёздного неба.",
+   "shot": "Общий, медленный отъезд",
+   "light": "Звёзды, мягкое тёплое свечение у горизонта",
+   "action": "Уход в чёрное",
+   "sound": "Затухание музыки",
+   "lines": [
+    {
+     "speaker": "narrator",
+     "ru": "А ты бы согласился расти каждый день, если бы знал, чем это закончится? Напиши в комментариях.",
+     "en": "Would you keep growing every day if you knew how it ends? Tell me in the comments.",
+     "sp": "narrator"
+    }
+   ],
+   "name": "Вопрос зрителю: Затемнение",
+   "pad": [
+    0.8,
+    3.0
+   ]
+  }
+ ]
+}

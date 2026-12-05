@@ -1,0 +1,113 @@
+{
+ "slug": "deploy",
+ "total": 33.1,
+ "fixAt": 20.884,
+ "metric": {
+  "label": "ENVIRONMENTS",
+  "from": "1/5",
+  "to": "5/5"
+ },
+ "lines": [
+  {
+   "bad": [
+    [
+     "node: whatever's installed",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     ".nvmrc -> node 20",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "NO VERSION"
+  },
+  {
+   "bad": [
+    [
+     "works locally only",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "Dockerfile added",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "NO CONTAINER"
+  },
+  {
+   "bad": [
+    [
+     "env vars: hardcoded",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     ".env + CI secrets",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "HIDDEN CONFIG"
+  }
+ ],
+ "beats": [
+  {
+   "sp": "dev",
+   "start": 0.3,
+   "end": 3.588,
+   "cap": "Why does it only work for me?"
+  },
+  {
+   "sp": "dev",
+   "start": 3.938,
+   "end": 7.13,
+   "cap": "Perfect here, broken elsewhere."
+  },
+  {
+   "sp": "cla",
+   "start": 7.63,
+   "end": 10.222,
+   "cap": "Different Node than the server."
+  },
+  {
+   "sp": "cla",
+   "start": 10.572,
+   "end": 14.244,
+   "cap": "No container. Hardcoded config."
+  },
+  {
+   "sp": "dev",
+   "start": 14.744,
+   "end": 17.48,
+   "cap": "'Works for me' means nothing."
+  },
+  {
+   "sp": "cla",
+   "start": 17.98,
+   "end": 20.884,
+   "cap": "Let's make it run anywhere."
+  },
+  {
+   "sp": "cla",
+   "start": 21.234,
+   "end": 25.506,
+   "cap": "Pin. Containerize. Externalize."
+  },
+  {
+   "sp": "cla",
+   "start": 25.856,
+   "end": 28.136,
+   "cap": "1 of 5 \u2192 5 of 5."
+  },
+  {
+   "sp": "dev",
+   "start": 28.636,
+   "end": 30.7,
+   "cap": "...same everywhere now."
+  }
+ ]
+}

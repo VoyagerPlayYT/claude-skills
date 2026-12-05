@@ -1,0 +1,216 @@
+<title>Сценарий ролика</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Rubik:wght@700;800;900&display=swap">
+<style>
+/* Layout: one reading column; each voice block = non-copyable label strip + copyable text + copy button.
+   Single committed dark look — the channel's night-blue with glowing "tag" chips. */
+:root {
+  --bg: #0E1122; --panel: #161A31; --panel-2: #1C2140; --line: #2B3157; --fg: #EEEBF7; --muted: #A3A1C4;
+  --green: #7CF29A; --yellow: #FFD45A; --red: #FF6060; --orange: #F2A65A; --blue: #8DB8FF; --pink: #F28AC0;
+  --display: "Rubik", "Arial Black", system-ui, sans-serif; --body: "Golos Text", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: .2px; }
+h2 { font-size: 24px; font-weight: 800; display: flex; align-items: center; gap: 12px; }
+h2 .n { font-size: 13px; font-weight: 700; color: var(--bg); background: var(--yellow); border-radius: 8px; padding: 3px 8px; letter-spacing: .5px; }
+.sub { color: var(--muted); margin: 6px 0 0; font-size: 15px; max-width: 68ch; }
+section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+
+/* hero */
+.hero { display: grid; gap: 14px; padding: 28px; border-radius: 22px; background: radial-gradient(120% 140% at 85% 0%, #2a2552 0%, var(--panel) 55%); border: 1px solid var(--line); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .8px; text-transform: uppercase; padding: 5px 11px 4px; border-radius: 9px; border: 2px solid currentColor; background: rgba(12,14,26,.75); box-shadow: 0 0 14px -4px currentColor; white-space: nowrap; }
+.hero h1 { font-size: clamp(28px, 5vw, 46px); font-weight: 900; color: var(--yellow); line-height: 1.08; }
+.hero .en { font-family: var(--display); font-weight: 700; font-size: clamp(17px, 2.6vw, 22px); color: var(--fg); opacity: .9; }
+.hero .log { color: var(--muted); max-width: 70ch; margin: 0; }
+
+/* tables */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); background: var(--panel-2); }
+td.sid { font-family: var(--display); font-weight: 800; color: var(--yellow); white-space: nowrap; }
+td.sid small { display: block; font-family: var(--body); font-weight: 500; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+td .sname { font-weight: 700; display: block; margin-bottom: 2px; }
+td .snd { color: var(--muted); font-size: 14px; }
+.who { display: flex; flex-wrap: wrap; gap: 6px; }
+.file { font-variant-numeric: tabular-nums; color: var(--blue); font-weight: 600; white-space: nowrap; }
+
+/* language switch */
+.switch { display: inline-flex; padding: 4px; gap: 4px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line); width: max-content; }
+.switch button { font: 700 14px var(--display); letter-spacing: .5px; color: var(--muted); background: transparent; border: 0; border-radius: 9px; padding: 8px 16px; cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--yellow); color: var(--bg); }
+.switch button:focus-visible, .copy:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* copy blocks */
+.block { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); overflow: hidden; min-width: 0; }
+.bhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; background: var(--panel-2); border-bottom: 1px solid var(--line); user-select: none; -webkit-user-select: none; }
+.bhead .t { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 600; }
+.bhead .hint { color: var(--muted); font-size: 13px; font-weight: 500; }
+.copy { font: 700 14px var(--display); letter-spacing: .4px; color: var(--bg); background: var(--green); border: 0; border-radius: 10px; padding: 9px 16px; cursor: pointer; box-shadow: 0 0 18px -6px var(--green); white-space: nowrap; }
+.copy.done { background: var(--yellow); }
+.lines { padding: 6px 16px 14px; display: grid; }
+.line { display: grid; gap: 4px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.line:last-child { border-bottom: 0; }
+.line .lab { user-select: none; -webkit-user-select: none; display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+.line .lab .tag { font-size: 11px; padding: 3px 8px 2px; }
+.line .txt { white-space: pre-wrap; font-size: 16.5px; }
+.grid2 { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 900px) { .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.steps { counter-reset: s; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.steps li::before { content: counter(s); font: 800 15px var(--display); color: var(--bg); background: var(--orange); border-radius: 9px; width: 30px; height: 30px; display: grid; place-items: center; }
+.err { color: var(--red); }
+/* voice cards */
+.vgrid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.vcard { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); overflow: hidden; min-width: 0; }
+.vcard .bhead { gap: 8px; }
+.params { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; padding: 14px 16px 6px; font-size: 15px; user-select: none; -webkit-user-select: none; }
+.params dt { color: var(--muted); font-size: 12px; font-family: var(--display); font-weight: 700; letter-spacing: .8px; text-transform: uppercase; padding-top: 3px; }
+.params dd { margin: 0; }
+.prompt { margin: 8px 16px 16px; border: 1px dashed var(--line); border-radius: 12px; overflow: hidden; }
+.prompt .ph { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; background: var(--panel-2); user-select: none; -webkit-user-select: none; font-size: 12px; color: var(--muted); font-family: var(--display); font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+.prompt .ph .copy { padding: 6px 12px; font-size: 13px; }
+.prompt .pt { padding: 10px 12px; font-size: 15px; white-space: pre-wrap; }
+.line .lab .tone { color: var(--orange); font-style: italic; }
+.vmini { color: var(--muted); font-size: 12.5px; font-weight: 500; flex-basis: 100%; }
+@media (max-width: 520px) { .hero { padding: 20px; } .copy { padding: 8px 12px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap" id="app"><p class="sub">Загружаю сценарий…</p></div>
+
+<script>window.__DATA__ = {"meta": {"lang": "en", "language": "English", "duration": "~6 min", "style": "cinematic stick-man"}, "title": {"en": "What If You Could Only Keep What You Gave Away?", "ru": "Что если ты оставлял себе только то, что отдал?"}, "logline": {"en": "An ordinary man discovers one rule: whatever he gives away, he keeps forever, and whatever he clutches, he loses by morning. Chasing it from money to a mansion to the one person he cannot bear to lose, he learns that the only way to keep anything is to let it go.", "ru": "Обычный человек открывает одно правило: что он отдаёт — остаётся с ним навсегда, что он держит — исчезает к утру. Пройдя путь от денег до особняка и до единственного человека, которого он боится потерять, он понимает: сохранить можно лишь то, что отпускаешь."}, "speakers": [{"id": "narrator", "name": {"en": "Narrator", "ru": "Рассказчик"}, "role": {"en": "Voice-over, tells the story in second person", "ru": "Голос за кадром, ведёт историю во втором лице"}, "look": {"en": "Never on screen", "ru": "В кадре не появляется"}, "file": "narrator.mp3", "voice": {"en": {"gender": "male", "age": "30-38", "timbre": "deep, velvety, slightly husky", "pace": "slow, ~120 wpm, 0.7-1.5 s pauses between sentences", "intonation": "even and intimate, falling at the end of phrases, no announcer drama", "mood": "calm and curious at first, hungry in the middle, warm and quietly moved at the end", "accent": "neutral American, soft articulation", "delivery": "close-mic, low voice, like telling a friend a story late at night", "prompt": "A 30-something American man with a deep, velvety, slightly husky voice. He speaks slowly and intimately, close to the mic, almost under his breath, leaving long pauses between short sentences. Even, falling intonation. Calm and curious at first, hungry and tense in the middle, warm and quietly moved by the end. Cinematic documentary narrator, studio quality, no reverb."}, "ru": {"gender": "мужской", "age": "30-38 лет", "timbre": "низкий, бархатный, с лёгкой хрипотцой", "pace": "медленный, ~110 слов/мин, паузы 0,7-1,5 с", "intonation": "ровная, доверительная, понижение в конце фраз", "mood": "сначала спокойно-любопытный, в середине жадный, в финале тёплый и тихо тронутый", "accent": "чистый русский, мягкая дикция", "delivery": "близко к микрофону, вполголоса, как рассказ другу ночью", "prompt": "Мужской голос, 30-38 лет, низкий бархатный тембр с лёгкой хрипотцой. Говорит медленно и доверительно, близко к микрофону, с длинными паузами. Ровная, понижающаяся интонация. Сначала спокойный и любопытный, в середине жадный и напряжённый, в финале тёплый и тихо тронутый. Кинематографичный рассказчик, студийное качество, без эха."}}, "color": "--blue"}, {"id": "her", "name": {"en": "Her", "ru": "Она"}, "role": {"en": "The woman he loves; a few quiet, emotional lines", "ru": "Женщина, которую он любит; несколько тихих эмоциональных реплик"}, "look": {"en": "Warm-lit silhouette, soft shoulders, late 20s", "ru": "Силуэт в тёплом свете, мягкие плечи, под 30"}, "file": "her.mp3", "voice": {"en": {"gender": "female", "age": "27-33", "timbre": "soft, warm, a little breathy", "pace": "slow, gentle, with held pauses", "intonation": "tender, rising slightly when unsure, breaking on the emotional line", "mood": "guarded and hurt, then relieved and loving", "accent": "neutral American", "delivery": "close, almost a whisper, on the edge of tears in the climax", "prompt": "A woman, late 20s, soft warm slightly breathy voice. Speaks slowly and gently with held pauses, tender and a little unsure. Guarded and quietly hurt at first, then relieved and loving. Close-mic, almost a whisper, on the edge of tears in the emotional line. Studio quality, no reverb."}, "ru": {"gender": "женский", "age": "27-33 года", "timbre": "мягкий, тёплый, чуть придыхательный", "pace": "медленный, нежный, с паузами", "intonation": "нежная, слегка поднимается в неуверенности, срывается на эмоциональной фразе", "mood": "закрытая и раненая, потом облегчённая и любящая", "accent": "чистый русский", "delivery": "близко, почти шёпот, на грани слёз в кульминации", "prompt": "Женский голос, под 30, мягкий тёплый чуть придыхательный. Говорит медленно и нежно, с паузами. Сначала закрытая и тихо раненая, потом облегчённая и любящая. Близко к микрофону, почти шёпот, на грани слёз в эмоциональной реплике. Студийное качество, без эха."}}, "color": "--pink"}, {"id": "kid", "name": {"en": "The Kid", "ru": "Мальчишка"}, "role": {"en": "A street kid he helps; one line", "ru": "Уличный мальчишка, которому он помогает; одна реплика"}, "look": {"en": "Small silhouette, oversized hoodie, 12-ish", "ru": "Маленький силуэт, большой худи, лет 12"}, "file": "kid.mp3", "voice": {"en": {"gender": "boy", "age": "11-13", "timbre": "light, slightly raspy", "pace": "normal, a little wary", "intonation": "flat, guarded, honest", "mood": "distrustful but curious", "accent": "neutral American", "delivery": "quiet, a bit mumbled", "prompt": "A 12-year-old boy, light slightly raspy voice, wary and guarded but honest. Quiet, a little mumbled, distrustful but curious. One short line. Studio quality."}, "ru": {"gender": "мальчик", "age": "11-13 лет", "timbre": "лёгкий, чуть сиплый", "pace": "обычный, настороженный", "intonation": "ровная, закрытая, честная", "mood": "недоверчивый, но любопытный", "accent": "чистый русский", "delivery": "тихо, чуть под нос", "prompt": "Мальчик 11-13 лет, лёгкий чуть сиплый голос, настороженный, но честный. Тихо, чуть под нос, недоверчивый, но любопытный. Одна короткая реплика. Студийное качество."}}, "color": "--green"}], "scenes": [{"id": "S01", "time": "0:00-0:06", "part": "HOOK", "hud": "", "frame": "Extreme close-up: a single gold coin on an open palm, night-blue window light grazing it.", "shot": "Macro, slow push to the coin", "light": "cold window light from left, warm rim on the fingers", "action": "the coin catches the light, the hand tilts a little", "sound": "quiet room tone, a single soft chime, distant street", "pad": [0.2, 0.3], "lines": [{"sp": "narrator", "en": "A single gold coin sits in your open palm. Heavy. Real.", "ru": "Одна золотая монета лежит у тебя на раскрытой ладони. Тяжёлая. Настоящая."}]}, {"id": "S02", "time": "0:06-0:16", "part": "HOOK", "hud": "", "frame": "A cold street at night. A stranger with an empty paper cup, breath steaming. The hero's hand enters frame and drops the coin in.", "shot": "Over-the-shoulder, then insert on the cup", "light": "orange streetlight cone, blue shadows", "action": "the hero gives the coin; the stranger looks up", "sound": "wind, a bus hiss, a soft coin clink", "pad": [0.15, 0.4], "lines": [{"sp": "narrator", "en": "A stranger passes. Cold, tired, an empty cup in his hand. You don't even think. You give it away. Your last coin.", "ru": "Мимо идёт незнакомец. Замёрзший, усталый, пустой стакан в руке. Ты даже не думаешь. Просто отдаёшь. Свою последнюю монету."}]}, {"id": "S03", "time": "0:16-0:26", "part": "HOOK", "hud": "", "frame": "The hero walking away, back to camera. He stops. His hand finds his coat pocket. Focus-ring on the pocket.", "shot": "Wide from behind, then macro on the pocket", "light": "streetlight behind, long shadow ahead", "action": "he freezes, pulls out the same coin, stares", "sound": "footsteps stop, heartbeat, a low swell", "pad": [0.2, 0.6], "lines": [{"sp": "narrator", "en": "You turn for home. And your pocket is warm again. The same coin. Back. As if you never let it go.", "ru": "Ты идёшь домой. А в кармане снова тепло. Та же монета. Вернулась. Как будто ты её и не отдавал."}]}, {"id": "S04", "time": "0:26-0:31", "part": "TITLE", "hud": "", "frame": "Black screen, warm glow behind the title. The highlighted words pulse once.", "shot": "Title card", "light": "dark with a warm center glow", "action": "title fades up, the key words brighten", "sound": "deep title hit, then silence", "pad": [0.9, 1.1], "lines": []}, {"id": "S05", "time": "0:31-0:45", "part": "DAY 1", "hud": "DAY 1 · KEPT $0", "frame": "A small apartment at night, one lamp. The hero sits on the edge of the bed turning the coin over. A ten-dollar bill on the table.", "shot": "Medium, lamp-lit, blurred background", "light": "warm lamp cone, rest of room in shadow", "action": "he can't sleep, he pockets a ten, grabs his coat", "sound": "clock tick, lamp hum, a sigh", "pad": [1.0, 0.3], "lines": [{"sp": "narrator", "en": "At first you call it a trick of the light. But that night, you can't sleep. So you test it. A ten-dollar bill, handed to a man on a bench.", "ru": "Сначала ты списываешь это на игру света. Но той ночью ты не можешь уснуть. И ты проверяешь. Десятка — мужчине на скамейке."}]}, {"id": "S06", "time": "0:45-0:58", "part": "DAY 1", "hud": "DAY 1 · KEPT $0", "frame": "Morning light. The same ten, folded neat, on the pillow. The hero's eyes open wide. Then a montage insert: his hands giving bills to many open hands.", "shot": "Insert on pillow, then quick inserts of giving", "light": "cool dawn through curtains", "action": "he finds the bill returned, then gives more and more", "sound": "birds, pages of cash, a rising pulse", "pad": [0.3, 0.3], "lines": [{"sp": "narrator", "en": "By morning it's back on your pillow, folded neat. So you give more. A hundred. Then everything in your wallet.", "ru": "К утру она снова на подушке, аккуратно сложена. И ты отдаёшь больше. Сотню. Потом всё, что есть в кошельке."}]}, {"id": "S07", "time": "0:58-1:12", "part": "DAY 1", "hud": "DAY 1 · KEPT $4,300", "frame": "The hero opens the wallet in disbelief: it's full again, fuller. A small counter capsule ticks up in the corner.", "shot": "Close on the wallet, counter in HUD", "light": "warm morning, soft glow on the cash", "action": "the wallet fills; the HUD number climbs", "sound": "soft shimmer, the counter ticking", "pad": [0.3, 0.4], "lines": [{"sp": "narrator", "en": "And every morning it returns. More than you gave. The giving doesn't empty you. It fills you.", "ru": "И каждое утро оно возвращается. Больше, чем ты отдал. Отдавая, ты не пустеешь. Ты наполняешься."}]}, {"id": "S08", "time": "1:12-1:28", "part": "DAY 1", "hud": "DAY 1 · KEPT $4,300", "frame": "Night. He pushes a thick stack of cash into a drawer and turns a small key. Cut to: morning, the drawer slides open — empty, a little dust.", "shot": "Insert on the key, then the empty drawer", "light": "single lamp, then grey morning", "action": "he locks the cash away; by morning it's gone", "sound": "key turn, drawer scrape, hollow silence", "pad": [0.3, 0.6], "lines": [{"sp": "narrator", "en": "So you try the other side of the rule. You lock a thick stack of cash in a drawer. You keep it. In the morning, the drawer is empty. Not stolen. Just gone.", "ru": "И ты проверяешь другую сторону правила. Запираешь толстую пачку в ящик. Оставляешь себе. Утром ящик пуст. Не украли. Просто исчезло."}]}, {"id": "S09", "time": "1:28-1:36", "part": "DAY 1", "hud": "", "frame": "The hero's face, half in lamp light, understanding dawning. His open hand vs a closing fist.", "shot": "Close-up on the face, then two hands", "light": "warm key on one side, blue fill", "action": "a slow realization, the fist opens", "sound": "a low tone, a held breath", "pad": [0.4, 0.8], "lines": [{"sp": "narrator", "en": "Whatever you hold, you lose. Whatever you give, you keep.", "ru": "Что держишь — теряешь. Что отдаёшь — остаётся с тобой."}]}, {"id": "S10", "time": "1:36-1:54", "part": "DAY 7", "hud": "DAY 7 · KEPT $90,000", "frame": "Daylight street, busy. The hero moves through a crowd pressing cash into every open hand, fast, almost feverish. The HUD climbs hard.", "shot": "Tracking with him, hands in and out of frame", "light": "flat daylight, warm faces", "action": "he gives to everyone, the number races up", "sound": "crowd, paper, an eager rhythm", "pad": [0.6, 0.3], "lines": [{"sp": "narrator", "en": "Once you believe it, you can't stop. You give like a man on fire, emptying your accounts into every open hand. And the number that is truly yours only climbs.", "ru": "Как только поверишь — не остановишься. Ты раздаёшь как одержимый, опустошая счета в каждую протянутую ладонь. А число, что по-настоящему твоё, только растёт."}]}, {"id": "S11", "time": "1:54-2:08", "part": "DAY 7", "hud": "DAY 7 · KEPT $90,000", "frame": "A big house on a hill, a sleek car, a watch on the wrist. The hero swings an iron gate shut and locks it, smug.", "shot": "Wide establishing, then insert on the lock", "light": "golden hour, long warm shadows", "action": "he buys it all and locks the gate", "sound": "gate clang, a satisfied exhale", "pad": [0.8, 0.3], "lines": [{"sp": "narrator", "en": "You think you've beaten it. You buy the house on the hill, the car, the watch. And you lock the gate behind them.", "ru": "Ты думаешь, что обыграл правило. Покупаешь дом на холме, машину, часы. И запираешь за ними ворота."}]}, {"id": "S12", "time": "2:08-2:22", "part": "DAY 7", "hud": "", "frame": "Dawn. The same gate swings open on its own onto an empty, weedy lot. No house. No car. Just morning fog.", "shot": "Wide, slow dolly through the open gate", "light": "pale cold dawn, thin fog", "action": "the gate opens on nothing; he stands frozen", "sound": "a creak, wind, one crow", "pad": [1.0, 1.0], "lines": [{"sp": "narrator", "en": "At dawn, the gate swings open onto an empty lot. Weeds. Silence. The rule doesn't care how clever you are.", "ru": "На рассвете ворота открываются на пустырь. Бурьян. Тишина. Правилу плевать, какой ты умный."}]}, {"id": "S13", "time": "2:22-2:40", "part": "WEEK 3", "hud": "WEEK 3", "frame": "Under a bridge, a family wrapped in blankets. The hero presses a set of house keys into the father's hands and walks away with empty pockets.", "shot": "Medium two-shot, then wide of him leaving", "light": "sodium orange under the bridge, blue beyond", "action": "he gives the house away; the family stares", "sound": "distant traffic, soft rain, keys", "pad": [1.2, 0.4], "lines": [{"sp": "narrator", "en": "So you stop holding anything at all. The next house, you give away, to a family under the bridge. You hand them the keys and walk off with nothing.", "ru": "И ты перестаёшь держать хоть что-то. Следующий дом ты отдаёшь — семье под мостом. Отдаёшь ключи и уходишь с пустыми руками."}]}, {"id": "S14", "time": "2:40-2:50", "part": "WEEK 3", "hud": "WEEK 3", "frame": "That same house later, lit warm from inside, kids' drawings in the window. The hero stands on the path, welcome.", "shot": "Wide, warm, soft focus", "light": "warm interior glow, blue evening", "action": "the house glows; he can always return", "sound": "faint laughter inside, warm pad", "pad": [0.5, 0.6], "lines": [{"sp": "narrator", "en": "And somehow, it stays a home you can always come back to.", "ru": "И почему-то он остаётся домом, куда ты всегда можешь вернуться."}]}, {"id": "S15", "time": "2:50-3:08", "part": "THE SHIFT", "hud": "", "frame": "A small table, two cups. The hero sits across from the kid, listening. Clocks and phones blurred in the background.", "shot": "Medium, intimate, shallow focus", "light": "warm lamp, night window behind", "action": "he gives his time, his attention, late at night", "sound": "cafe hum, a spoon, soft rain", "pad": [0.8, 0.3], "lines": [{"sp": "narrator", "en": "Then, slowly, the money stops being the point. You start giving things money can't buy. Your mornings. Your patience. Your three a.m. calls to a kid with no one else.", "ru": "Потом, медленно, дело перестаёт быть в деньгах. Ты начинаешь отдавать то, что не купишь. Своё утро. Своё терпение. Свои звонки в три ночи мальчишке, которому больше некому звонить."}]}, {"id": "S16", "time": "3:08-3:20", "part": "THE SHIFT", "hud": "", "frame": "Close on the kid, guarded, then on the hero's calm face.", "shot": "Close-up, shot-reverse", "light": "warm key, soft shadows", "action": "the kid asks; the hero just shrugs, gentle", "sound": "quiet room, a held pause", "pad": [0.4, 0.5], "lines": [{"sp": "kid", "en": "Why do you even help me?", "ru": "А тебе-то зачем мне помогать?", "tone": {"en": "wary, testing", "ru": "настороженно, с вызовом"}}, {"sp": "narrator", "en": "You don't have an answer. You just do. And every hour you give, you keep.", "ru": "У тебя нет ответа. Ты просто помогаешь. И каждый отданный час остаётся с тобой."}]}, {"id": "S17", "time": "3:20-3:30", "part": "THE SHIFT", "hud": "", "frame": "A quiet street where people nod at the hero, a shopkeeper waves. He's known, warm.", "shot": "Wide, gentle tracking", "light": "soft morning gold", "action": "the city recognizes him", "sound": "street life, a friendly whistle", "pad": [0.5, 0.5], "lines": [{"sp": "narrator", "en": "The city learns your face. The man who owns only what he's handed away.", "ru": "Город узнаёт твоё лицо. Человек, у которого есть лишь то, что он раздал."}]}, {"id": "S18", "time": "3:30-3:42", "part": "THE HARD PART", "hud": "", "frame": "A home at dusk. In the warm doorway, her silhouette. The hero watches her from across the room, a photo of them on the shelf.", "shot": "Wide, warm, then insert on the photo", "light": "amber doorway, blue room", "action": "he looks at her; the one thing he's never given", "sound": "soft pad, a clock, rain on glass", "pad": [1.0, 0.4], "lines": [{"sp": "narrator", "en": "But there is one thing you have never given. Her.", "ru": "Но есть одно, что ты так и не отдал. Её."}]}, {"id": "S19", "time": "3:42-4:00", "part": "THE HARD PART", "hud": "", "frame": "The hero's hand closing tightly around hers, knuckles white. His face tense, afraid.", "shot": "Insert on the gripping hands, then his face", "light": "low warm key, heavy shadow", "action": "he holds her too tight, scared", "sound": "a low unease, a slow heartbeat", "pad": [0.6, 0.5], "lines": [{"sp": "narrator", "en": "You hold her so tightly your knuckles go white. Because you've seen what the rule does to the things you keep. And you are terrified it will take her too.", "ru": "Ты держишь её так крепко, что белеют костяшки. Ведь ты видел, что правило делает с тем, что держишь. И ты в ужасе, что оно заберёт и её."}]}, {"id": "S20", "time": "4:00-4:16", "part": "THE HARD PART", "hud": "", "frame": "Her face, warm but hurt, pulling back a little. The room's light thinning behind her.", "shot": "Close-up on her, soft", "light": "warm fading to cool", "action": "she speaks quietly; he flinches", "sound": "rain, a dimming pad", "pad": [0.5, 0.7], "lines": [{"sp": "her", "en": "You're holding on so hard... it feels like a cage.", "ru": "Ты держишь так крепко... будто это клетка.", "tone": {"en": "gentle, wounded", "ru": "мягко, раненно"}}, {"sp": "narrator", "en": "And that grip is exactly how you start to lose her.", "ru": "И именно эта хватка — то, как ты начинаешь её терять."}]}, {"id": "S21", "time": "4:16-4:40", "part": "CLIMAX", "hud": "", "frame": "The last night. The hero slowly opens his clenched hands, palms up, letting go. The front door behind them stands open to the dark.", "shot": "Medium, slow, the open door in frame", "light": "one warm lamp, a cold draft of blue from the door", "action": "he opens his hands and offers her the open door", "sound": "near silence, a single low note, wind at the door", "pad": [1.2, 0.6], "lines": [{"sp": "narrator", "en": "So on the last night, you do the hardest thing the rule has ever asked. You open your hands. You give her the one thing you were most afraid to lose. Her freedom. Go, if you need to. The door is open. I won't hold you.", "ru": "И в последнюю ночь ты делаешь самое тяжёлое, о чём просило правило. Ты раскрываешь ладони. Отдаёшь ей то, что боялся потерять больше всего. Её свободу. Уходи, если нужно. Дверь открыта. Я не держу тебя."}]}, {"id": "S22", "time": "4:40-5:00", "part": "CLIMAX", "hud": "", "frame": "Her eyes fill. She looks at the open door, then back at him. A long, trembling beat.", "shot": "Close-up on her, tears held", "light": "warm key catching the wet in her eyes", "action": "she realizes he means it; he braces", "sound": "a single sustained note, a breath", "pad": [0.6, 1.0], "lines": [{"sp": "her", "en": "...you're really letting me choose?", "ru": "...ты правда даёшь мне выбрать?", "tone": {"en": "near tears, disbelieving", "ru": "на грани слёз, не веря"}}, {"sp": "narrator", "en": "And for the first time, you mean it. You give away the person you could not stand to lose. And you brace for the empty room.", "ru": "И впервые ты говоришь это всерьёз. Ты отдаёшь человека, потерять которого не мог бы вынести. И готовишься к пустой комнате."}]}, {"id": "S23", "time": "5:00-5:20", "part": "RESOLUTION", "hud": "", "frame": "Morning. Soft gold light. She is still there, asleep on his shoulder, the door closed and calm. His eyes open; relief floods his face.", "shot": "Wide to medium, warm", "light": "warm dawn, soft and full", "action": "she stayed; he exhales years of fear", "sound": "birds, a warm swelling pad", "pad": [1.0, 0.6], "lines": [{"sp": "narrator", "en": "But in the morning, she's still there. Not because the rule trapped her. Because, finally, nothing did. The only way to keep her was to stop keeping her at all.", "ru": "Но утром она всё ещё рядом. Не потому, что правило её заперло. А потому, что наконец ничто не держало. Единственный способ сохранить её — перестать её удерживать."}]}, {"id": "S24", "time": "5:20-5:40", "part": "ENDING", "hud": "", "frame": "A montage of years in soft dissolves: an empty safe, a bare shelf, and a full, warm life, people, light, laughter.", "shot": "Slow dissolves, wide", "light": "warm, golden, lived-in", "action": "time passes; he owns nothing and has everything", "sound": "a gentle piano theme", "pad": [0.8, 0.5], "lines": [{"sp": "narrator", "en": "Years go by. Your safe is empty. Your name is on nothing you own. And you have never, in your whole life, had more.", "ru": "Проходят годы. Твой сейф пуст. Твоё имя не записано ни на чём. И никогда в жизни у тебя не было так много."}]}, {"id": "S25", "time": "5:40-6:00", "part": "ENDING", "hud": "", "frame": "The first gold coin, older now, on his open palm again. A small child reaches up for it. He gives it, no hesitation, and smiles.", "shot": "Macro on the coin, then wide of the gift", "light": "warm evening, soft rim", "action": "he gives the coin away one more time", "sound": "the single soft chime from the start, warm", "pad": [0.8, 0.8], "lines": [{"sp": "narrator", "en": "That first gold coin sits in your palm again. Older. Warmer. A child reaches up for it. And you don't even pause. You give it away. And you smile.", "ru": "Та первая золотая монета снова у тебя на ладони. Старше. Теплее. Ребёнок тянется к ней. И ты не медлишь ни секунды. Ты отдаёшь её. И улыбаешься."}]}, {"id": "S26", "time": "6:00-6:20", "part": "QUESTION", "hud": "", "frame": "The hero's open hand, empty now, held toward the camera, warm light in the palm. Then soft darkness.", "shot": "Close on the open hand, slow push", "light": "warm center glow, edges fading", "action": "the empty open hand, offered to you", "sound": "theme resolves, then quiet", "pad": [0.8, 2.5], "lines": [{"sp": "narrator", "en": "Everything you clutched, you lost. Everything you gave, you kept. So, what would you give away first? Tell me, down in the comments.", "ru": "Всё, что ты сжимал, ты потерял. Всё, что отдал, осталось с тобой. Так что бы ты отдал первым? Напиши мне в комментариях."}]}], "delivery": ["Voice files, one per speaker: narrator.mp3, her.mp3, kid.mp3. mp3, wav, m4a or ogg.", "Using an AI voice generator? Copy each speaker’s prompt below into the generator, then paste their lines from “Text by character”.", "Read calmly and close to the mic, like telling a friend a story at night. Natural pauses between lines are good — this is cinema.", "For TTS: a calm cinematic narrator, speed 1.0; the woman soft and near tears in the climax; the kid wary and quiet."]};</script>
+<script>
+(() => {
+  const TAGC = ["--yellow", "--green", "--pink", "--blue", "--orange", "--red"];
+  let S = null, lang = "ru";
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const sp = (id) => S.speakers.find((x) => x.id === id) || { name: id, color: "--muted" };
+  const chip = (id) => { const s = sp(id); return `<span class="tag" style="color:var(${s.color})">${esc(s.name)}</span>`; };
+  const VKEYS = [["gender", "Пол", "Gender"], ["age", "Возраст", "Age"], ["timbre", "Тембр", "Timbre"], ["pace", "Скорость", "Pace"], ["intonation", "Интонация", "Intonation"], ["mood", "Настроение", "Mood"], ["accent", "Акцент / речь", "Accent"], ["delivery", "Манера", "Delivery"]];
+  const V = (s) => (s.voice && (s.voice[lang] || s.voice.ru)) || null;
+  const toneOf = (l) => (l.tone ? (l.tone[lang] || l.tone.ru || "") : "");
+  const switchHTML = () => `<div class="switch" role="group" aria-label="Язык"><button data-lang="ru" aria-pressed="${lang === "ru"}">Русский</button><button data-lang="en" aria-pressed="${lang === "en"}">English</button></div>`;
+  const words = (t) => (t.trim().match(/\S+/g) || []).length;
+  const allLines = () => S.scenes.flatMap((sc) => sc.lines.map((l) => ({ ...l, scene: sc.id })));
+  const fmtDur = (w, l) => { const sec = Math.round((w / (l === "ru" ? 125 : 145)) * 60); return `~${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; };
+
+  async function copyText(btn, text) {
+    const label = btn.textContent;
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {
+      const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (_) {} ta.remove();
+    }
+    btn.textContent = "Скопировано ✓"; btn.classList.add("done");
+    setTimeout(() => { btn.textContent = label; btn.classList.remove("done"); }, 1600);
+  }
+
+  function block({ title, hint, lines, showLabels, key }) {
+    const text = lines.map((l) => l[lang]).join("\n\n");
+    return `<div class="block">
+      <div class="bhead"><div class="t">${title}<span class="hint">${hint}</span></div>
+        <button class="copy" data-copy="${key}">Копировать</button></div>
+      <div class="lines">${lines.map((l) => { const tn = toneOf(l); return `<div class="line">${showLabels ? `<div class="lab">${l.scene} ${chip(l.sp)}${tn ? ` <span class="tone">${esc(tn)}</span>` : ""}</div>` : `<div class="lab">${l.scene}${tn ? ` <span class="tone">${esc(tn)}</span>` : ""}</div>`}<div class="txt">${esc(l[lang])}</div></div>`; }).join("")}</div>
+    </div>`;
+  }
+
+  function render() {
+    const L = allLines();
+    const copies = {};
+    const full = L;
+    copies.full = full.map((l) => l[lang]).join("\n\n");
+    const per = S.speakers.map((s) => ({ s, lines: L.filter((l) => l.sp === s.id) })).filter((x) => x.lines.length);
+    per.forEach((p) => { copies[p.s.id] = p.lines.map((l) => l[lang]).join("\n\n"); });
+    const multi = per.length > 1;
+    const voiced = per.filter((p) => V(p.s));
+    voiced.forEach((p) => { copies["vp_" + p.s.id] = V(p.s).prompt || ""; });
+    const T = lang === "en"
+      ? { voices: "Voices for AI voice-over", vsub: "Paste the prompt into your voice generator (voice design / voice description). Parameters below are for fine-tuning.", prompt: "Prompt for the voice generator", copy: "Copy" }
+      : { voices: "Голоса для ИИ-озвучки", vsub: "Промпт вставь в генератор голоса (описание голоса / voice design). Параметры ниже — для точной настройки.", prompt: "Промпт для генератора голоса", copy: "Копировать" };
+    const totalW = words(copies.full);
+
+    $("#app").innerHTML = `
+    <header class="hero">
+      <div class="meta">
+        <span class="tag" style="color:var(--green)">${esc(S.meta.duration)}</span>
+        <span class="tag" style="color:var(--blue)">Язык видео: ${esc(S.meta.language)}</span>
+        <span class="tag" style="color:var(--orange)">Стиль: ${esc(S.meta.style)}</span>
+        <span class="tag" style="color:var(--pink)">${S.scenes.length} сцен</span>
+      </div>
+      <h1>${esc(S.title.ru)}</h1>
+      <div class="en">${esc(S.title.en)}</div>
+      <p class="log">${esc(S.logline)}</p>
+    </header>
+
+    <section>
+      <h2><span class="n">1</span>Персонажи и голоса</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Кто говорит</th><th>Роль</th><th>Как выглядит</th><th>Голос</th><th>Файл озвучки</th><th>Реплик</th></tr></thead>
+        <tbody>${S.speakers.map((s) => { const n = L.filter((l) => l.sp === s.id).length; const v = V(s); return `<tr><td>${chip(s.id)}</td><td>${esc(s.role)}</td><td>${esc(s.look)}</td><td>${v ? esc([v.gender, v.age, v.timbre].filter(Boolean).join(", ")) : "—"}</td><td class="file">${n ? esc(s.file) : "—"}</td><td>${n || "без голоса"}</td></tr>`; }).join("")}</tbody>
+      </table></div>
+    </section>
+
+    ${voiced.length ? `<section>
+      <div class="bar"><h2><span class="n">2</span>${T.voices}</h2>${switchHTML()}</div>
+      <p class="sub">${T.vsub}</p>
+      <div class="vgrid">${voiced.map((p) => { const v = V(p.s); return `<div class="vcard">
+        <div class="bhead"><div class="t">${chip(p.s.id)}<span class="hint file">${esc(p.s.file)}</span></div></div>
+        <dl class="params">${VKEYS.filter(([k]) => v[k]).map(([k, ru, en]) => `<dt>${lang === "en" ? en : ru}</dt><dd>${esc(v[k])}</dd>`).join("")}</dl>
+        <div class="prompt"><div class="ph">${T.prompt}<button class="copy" data-copy="vp_${p.s.id}">${T.copy}</button></div><div class="pt">${esc(v.prompt || "")}</div></div>
+      </div>`; }).join("")}</div>
+    </section>` : ""}
+
+    <section>
+      <h2><span class="n">${voiced.length ? 3 : 2}</span>Сценарий по сценам</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Сцена</th><th>Что в кадре</th><th>Говорят</th><th>Звук</th></tr></thead>
+        <tbody>${S.scenes.map((sc) => { const who = [...new Set(sc.lines.map((l) => l.sp))]; return `<tr>
+          <td class="sid">${sc.id}<small>${esc(sc.time)}</small></td>
+          <td><span class="sname">${esc(sc.name)}</span>${esc(sc.shot)}</td>
+          <td><div class="who">${who.map(chip).join("") || "—"}</div></td>
+          <td class="snd">${esc(sc.sound)}</td></tr>`; }).join("")}</tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <div class="bar">
+        <h2><span class="n">${voiced.length ? 4 : 3}</span>Текст озвучки</h2>
+        ${switchHTML()}
+      </div>
+      <p class="sub">Имена спикеров, номера сцен и пометки интонации (оранжевым) не копируются: в буфер попадает только то, что нужно прочитать. Реплики разделены пустой строкой.</p>
+      ${block({ title: `<span class="tag" style="color:var(--yellow)">Весь текст</span>`, hint: `${totalW} слов · ${fmtDur(totalW, lang)}`, lines: full, showLabels: true, key: "full" })}
+    </section>
+
+    ${multi ? `<section>
+      <h2><span class="n">${voiced.length ? 5 : 4}</span>Текст по персонажам</h2>
+      <p class="sub">Каждый блок — один файл озвучки. Читай реплики по порядку, между ними пауза около секунды.</p>
+      <div class="grid2">${per.map((p) => block({ title: chip(p.s.id), hint: `${p.lines.length} реплик · <span class="file">${esc(p.s.file)}</span>${V(p.s) ? `<span class="vmini">${esc([V(p.s).gender, V(p.s).age, V(p.s).pace, V(p.s).mood].filter(Boolean).join(" · "))}</span>` : ""}`, lines: p.lines, showLabels: false, key: p.s.id })).join("")}</div>
+    </section>` : ""}
+
+    <section>
+      <h2><span class="n">${(multi ? 5 : 4) + (voiced.length ? 1 : 0)}</span>Как прислать озвучку</h2>
+      <ol class="steps">${S.delivery.map((d) => `<li><div>${esc(d)}</div></li>`).join("")}</ol>
+    </section>`;
+
+    document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => copyText(b, copies[b.dataset.copy])));
+    document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  }
+  function setLang(l) { lang = l; try { localStorage.setItem("vo-lang", l); } catch (_) {} render(); }
+
+  Promise.resolve(window.__DATA__).then((d) => {
+    S = d; lang = d.meta.lang === "en" ? "en" : "ru";
+    try { const saved = localStorage.getItem("vo-lang"); if (saved === "ru" || saved === "en") lang = saved; } catch (_) {}
+    render();
+  }).catch(() => { $("#app").innerHTML = `<p class="err">Не удалось загрузить script.json рядом со страницей.</p>`; });
+})();
+</script>

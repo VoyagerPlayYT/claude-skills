@@ -1,0 +1,113 @@
+{
+ "slug": "tests",
+ "total": 31.3,
+ "fixAt": 18.748,
+ "metric": {
+  "label": "COVERAGE",
+  "from": "0%",
+  "to": "94%"
+ },
+ "lines": [
+  {
+   "bad": [
+    [
+     "// TODO: write tests",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "checkout.test.ts (31 cases)",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "NO TESTS"
+  },
+  {
+   "bad": [
+    [
+     "tested by hand, sometimes",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "npm test on every push",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "MANUAL ONLY"
+  },
+  {
+   "bad": [
+    [
+     "found in production",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "caught in 400ms",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "USERS DEBUG"
+  }
+ ],
+ "beats": [
+  {
+   "sp": "dev",
+   "start": 0.3,
+   "end": 3.348,
+   "cap": "Why does every deploy break something?"
+  },
+  {
+   "sp": "dev",
+   "start": 3.698,
+   "end": 6.41,
+   "cap": "Users find bugs before I do."
+  },
+  {
+   "sp": "cla",
+   "start": 6.91,
+   "end": 9.67,
+   "cap": "Nothing checks your code but you."
+  },
+  {
+   "sp": "cla",
+   "start": 10.02,
+   "end": 13.812,
+   "cap": "0% coverage. Users are the tests."
+  },
+  {
+   "sp": "dev",
+   "start": 14.312,
+   "end": 16.184,
+   "cap": "So I ship and pray."
+  },
+  {
+   "sp": "cla",
+   "start": 16.684,
+   "end": 18.748,
+   "cap": "Let's end that. Watch."
+  },
+  {
+   "sp": "cla",
+   "start": 19.098,
+   "end": 23.226,
+   "cap": "Cover. Automate. Fail early."
+  },
+  {
+   "sp": "cla",
+   "start": 23.576,
+   "end": 26.336,
+   "cap": "0% \u2192 94%."
+  },
+  {
+   "sp": "dev",
+   "start": 26.836,
+   "end": 28.9,
+   "cap": "...it caught a bug before I did."
+  }
+ ]
+}

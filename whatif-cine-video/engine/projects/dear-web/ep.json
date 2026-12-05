@@ -1,0 +1,113 @@
+{
+ "slug": "web",
+ "total": 32.428,
+ "fixAt": 19.492,
+ "metric": {
+  "label": "BUNDLE SIZE",
+  "from": "8.4MB",
+  "to": "240KB"
+ },
+ "lines": [
+  {
+   "bad": [
+    [
+     "import _ from 'lodash'",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "import pick from 'lodash/pick'",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "WHOLE LIB"
+  },
+  {
+   "bad": [
+    [
+     "import moment from 'moment'",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "native Intl.DateTimeFormat",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "300KB DATE"
+  },
+  {
+   "bad": [
+    [
+     "no code splitting",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "lazy() per route",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "ONE BUNDLE"
+  }
+ ],
+ "beats": [
+  {
+   "sp": "dev",
+   "start": 0.3,
+   "end": 3.708,
+   "cap": "Why is my bundle 8MB?"
+  },
+  {
+   "sp": "dev",
+   "start": 4.058,
+   "end": 6.578,
+   "cap": "The page takes forever to start."
+  },
+  {
+   "sp": "cla",
+   "start": 7.078,
+   "end": 10.126,
+   "cap": "Whole libs for one function."
+  },
+  {
+   "sp": "cla",
+   "start": 10.476,
+   "end": 12.852,
+   "cap": "Everything in one bundle."
+  },
+  {
+   "sp": "dev",
+   "start": 13.352,
+   "end": 16.928,
+   "cap": "Users download node_modules."
+  },
+  {
+   "sp": "cla",
+   "start": 17.428,
+   "end": 19.492,
+   "cap": "Basically. Watch."
+  },
+  {
+   "sp": "cla",
+   "start": 19.842,
+   "end": 24.09,
+   "cap": "Import less. Drop moment. Split."
+  },
+  {
+   "sp": "cla",
+   "start": 24.44,
+   "end": 27.536,
+   "cap": "8.4MB \u2192 240KB."
+  },
+  {
+   "sp": "dev",
+   "start": 28.036,
+   "end": 30.028,
+   "cap": "...it loads instantly now."
+  }
+ ]
+}

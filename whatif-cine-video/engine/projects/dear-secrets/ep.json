@@ -1,0 +1,113 @@
+{
+ "slug": "secrets",
+ "total": 34.42,
+ "fixAt": 21.172,
+ "metric": {
+  "label": "EXPOSED KEYS",
+  "from": "23",
+  "to": "0"
+ },
+ "lines": [
+  {
+   "bad": [
+    [
+     "git add .env",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "echo .env >> .gitignore",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "COMMITTED SECRET"
+  },
+  {
+   "bad": [
+    [
+     "API_KEY = \"sk-live-7f2a...\"",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "process.env.API_KEY",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "HARDCODED"
+  },
+  {
+   "bad": [
+    [
+     "history: 412 commits",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "rotated + purged",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "STILL IN HISTORY"
+  }
+ ],
+ "beats": [
+  {
+   "sp": "dev",
+   "start": 0.3,
+   "end": 3.564,
+   "cap": "How did someone get my API keys?"
+  },
+  {
+   "sp": "dev",
+   "start": 3.914,
+   "end": 6.41,
+   "cap": "Charges I never made."
+  },
+  {
+   "sp": "cla",
+   "start": 6.91,
+   "end": 9.982,
+   "cap": "Your .env is in a public repo."
+  },
+  {
+   "sp": "cla",
+   "start": 10.332,
+   "end": 14.292,
+   "cap": "23 live keys. Committed."
+  },
+  {
+   "sp": "dev",
+   "start": 14.792,
+   "end": 17.12,
+   "cap": "I published my own passwords."
+  },
+  {
+   "sp": "cla",
+   "start": 17.62,
+   "end": 21.172,
+   "cap": "Bots find this in seconds."
+  },
+  {
+   "sp": "cla",
+   "start": 21.522,
+   "end": 26.01,
+   "cap": "Rotate. Purge. Ignore."
+  },
+  {
+   "sp": "cla",
+   "start": 26.36,
+   "end": 29.528,
+   "cap": "23 exposed \u2192 0."
+  },
+  {
+   "sp": "dev",
+   "start": 30.028,
+   "end": 32.02,
+   "cap": "...nothing is leaking now."
+  }
+ ]
+}

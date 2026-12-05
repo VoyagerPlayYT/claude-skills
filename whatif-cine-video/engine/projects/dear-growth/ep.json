@@ -1,0 +1,113 @@
+{
+ "slug": "growth",
+ "total": 33.7,
+ "fixAt": 20.332,
+ "metric": {
+  "label": "VIEWS (24h)",
+  "from": "0",
+  "to": "14.2k"
+ },
+ "lines": [
+  {
+   "bad": [
+    [
+     "title: \"Dev log #14\"",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "title: \"I deleted 4,000 lines\"",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "NO HOOK"
+  },
+  {
+   "bad": [
+    [
+     "posted 3:00 AM",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "posted 9 AM + a question",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "DEAD TIMING"
+  },
+  {
+   "bad": [
+    [
+     "replies: ignored",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "reply to everyone < 1h",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "NO LOOP"
+  }
+ ],
+ "beats": [
+  {
+   "sp": "dev",
+   "start": 0.3,
+   "end": 3.156,
+   "cap": "Why can't I get an audience?"
+  },
+  {
+   "sp": "dev",
+   "start": 3.506,
+   "end": 6.794,
+   "cap": "I post daily. Just crickets."
+  },
+  {
+   "sp": "cla",
+   "start": 7.294,
+   "end": 10.438,
+   "cap": "Your title has no hook."
+  },
+  {
+   "sp": "cla",
+   "start": 10.788,
+   "end": 15.012,
+   "cap": "3 AM. No reason to reply."
+  },
+  {
+   "sp": "dev",
+   "start": 15.512,
+   "end": 17.576,
+   "cap": "So I'm shouting into the void."
+  },
+  {
+   "sp": "cla",
+   "start": 18.076,
+   "end": 20.332,
+   "cap": "Not anymore. Watch."
+  },
+  {
+   "sp": "cla",
+   "start": 20.682,
+   "end": 24.786,
+   "cap": "Hook. Timing. Answer everyone."
+  },
+  {
+   "sp": "cla",
+   "start": 25.136,
+   "end": 28.832,
+   "cap": "0 views \u2192 14,000."
+  },
+  {
+   "sp": "dev",
+   "start": 29.332,
+   "end": 31.3,
+   "cap": "...people actually showed up."
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "slug": "my-claude",
+ "total": 31.18,
+ "fixAt": 19.372,
+ "metric": {
+  "label": "MISSING SKILLS",
+  "from": "7",
+  "to": "0"
+ },
+ "lines": [
+  {
+   "bad": [
+    [
+     "copy-pasting the same prompt",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "/review as a skill",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "NO WORKFLOW"
+  },
+  {
+   "bad": [
+    [
+     "re-explaining my stack daily",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "CLAUDE.md added",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "NO MEMORY"
+  },
+  {
+   "bad": [
+    [
+     "deploying by hand",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "/ship skill",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "MANUAL"
+  }
+ ],
+ "beats": [
+  {
+   "sp": "dev",
+   "start": 0.3,
+   "end": 3.612,
+   "cap": "Everyone has a skill but me."
+  },
+  {
+   "sp": "dev",
+   "start": 3.962,
+   "end": 7.106,
+   "cap": "Same things, by hand, daily."
+  },
+  {
+   "sp": "cla",
+   "start": 7.606,
+   "end": 10.126,
+   "cap": "You never saved them."
+  },
+  {
+   "sp": "cla",
+   "start": 10.476,
+   "end": 13.932,
+   "cap": "Same prompt. Same context. Daily."
+  },
+  {
+   "sp": "dev",
+   "start": 14.432,
+   "end": 16.808,
+   "cap": "Reinventing my own wheel."
+  },
+  {
+   "sp": "cla",
+   "start": 17.308,
+   "end": 19.372,
+   "cap": "Let's fix that. Watch."
+  },
+  {
+   "sp": "cla",
+   "start": 19.722,
+   "end": 23.49,
+   "cap": "Review. Setup. Deploy \u2192 skills."
+  },
+  {
+   "sp": "cla",
+   "start": 23.84,
+   "end": 26.336,
+   "cap": "7 missing \u2192 0."
+  },
+  {
+   "sp": "dev",
+   "start": 26.836,
+   "end": 28.78,
+   "cap": "...it finally feels like mine."
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "slug": "aws",
+ "total": 33.436,
+ "fixAt": 21.604,
+ "metric": {
+  "label": "AWS BILL",
+  "from": "$4,210",
+  "to": "$12"
+ },
+ "lines": [
+  {
+   "bad": [
+    [
+     "while(true){ invoke(fn) }",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "queue + backoff",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "RUNAWAY LOOP"
+  },
+  {
+   "bad": [
+    [
+     "Lambda: 10GB RAM",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "512MB is enough",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "OVERSIZED"
+  },
+  {
+   "bad": [
+    [
+     "logs: never expire",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "retention: 14 days",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "INFINITE LOGS"
+  }
+ ],
+ "beats": [
+  {
+   "sp": "dev",
+   "start": 0.3,
+   "end": 3.516,
+   "cap": "Why did my AWS bill explode?"
+  },
+  {
+   "sp": "dev",
+   "start": 3.866,
+   "end": 7.49,
+   "cap": "$4,000. Overnight."
+  },
+  {
+   "sp": "cla",
+   "start": 7.99,
+   "end": 11.398,
+   "cap": "A function calls itself."
+  },
+  {
+   "sp": "cla",
+   "start": 11.748,
+   "end": 15.3,
+   "cap": "Oversized. Logs never expire."
+  },
+  {
+   "sp": "dev",
+   "start": 15.8,
+   "end": 18.512,
+   "cap": "Burning money all night."
+  },
+  {
+   "sp": "cla",
+   "start": 19.012,
+   "end": 21.604,
+   "cap": "Let me stop the bleeding."
+  },
+  {
+   "sp": "cla",
+   "start": 21.954,
+   "end": 25.77,
+   "cap": "Kill loop. Right-size. Expire."
+  },
+  {
+   "sp": "cla",
+   "start": 26.12,
+   "end": 28.664,
+   "cap": "$4,210 \u2192 $12."
+  },
+  {
+   "sp": "dev",
+   "start": 29.164,
+   "end": 31.036,
+   "cap": "...I can breathe again."
+  }
+ ]
+}

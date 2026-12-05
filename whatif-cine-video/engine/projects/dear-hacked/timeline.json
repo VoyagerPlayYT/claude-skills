@@ -1,0 +1,68 @@
+{
+ "beats": [
+  {
+   "i": 0,
+   "sp": "dev",
+   "start": 0.3,
+   "end": 4.524,
+   "cap": "I deployed my app an hour ago."
+  },
+  {
+   "i": 1,
+   "sp": "dev",
+   "start": 4.824,
+   "end": 9.528,
+   "cap": "It got hacked. The database is GONE."
+  },
+  {
+   "i": 2,
+   "sp": "cla",
+   "start": 10.028,
+   "end": 14.18,
+   "cap": "Your API keys were in the frontend."
+  },
+  {
+   "i": 3,
+   "sp": "cla",
+   "start": 14.53,
+   "end": 18.538,
+   "cap": "No auth. Every table was public."
+  },
+  {
+   "i": 4,
+   "sp": "cla",
+   "start": 18.888,
+   "end": 22.44,
+   "cap": "Your .env? Pushed to GitHub."
+  },
+  {
+   "i": 5,
+   "sp": "dev",
+   "start": 22.94,
+   "end": 25.484,
+   "cap": "So I did not build an app."
+  },
+  {
+   "i": 6,
+   "sp": "cla",
+   "start": 25.984,
+   "end": 29.248,
+   "cap": "You built an open door."
+  },
+  {
+   "i": 7,
+   "sp": "dev",
+   "start": 29.698,
+   "end": 31.666,
+   "cap": "...can we fix it?"
+  },
+  {
+   "i": 8,
+   "sp": "cla",
+   "start": 32.116,
+   "end": 36.532,
+   "cap": "Rotate keys. Add auth. Never trust the client."
+  }
+ ],
+ "total": 38.732
+}

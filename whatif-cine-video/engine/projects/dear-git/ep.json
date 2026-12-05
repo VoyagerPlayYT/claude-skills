@@ -1,0 +1,113 @@
+{
+ "slug": "git",
+ "total": 32.716,
+ "fixAt": 19.78,
+ "metric": {
+  "label": "LOST COMMITS",
+  "from": "63",
+  "to": "0"
+ },
+ "lines": [
+  {
+   "bad": [
+    [
+     "git push --force",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "git push --force-with-lease",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "OVERWROTE TEAM"
+  },
+  {
+   "bad": [
+    [
+     "git reset --hard // oops",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "git reflog -> recovered",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "63 COMMITS GONE"
+  },
+  {
+   "bad": [
+    [
+     "everyone commits to main",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "branch + PR required",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "NO BRANCHES"
+  }
+ ],
+ "beats": [
+  {
+   "sp": "dev",
+   "start": 0.3,
+   "end": 3.732,
+   "cap": "I deleted my team's work."
+  },
+  {
+   "sp": "dev",
+   "start": 4.082,
+   "end": 6.77,
+   "cap": "One force push. Two weeks gone."
+  },
+  {
+   "sp": "cla",
+   "start": 7.27,
+   "end": 11.014,
+   "cap": "Breathe. Git rarely deletes."
+  },
+  {
+   "sp": "cla",
+   "start": 11.364,
+   "end": 15.084,
+   "cap": "63 commits are in your reflog."
+  },
+  {
+   "sp": "dev",
+   "start": 15.584,
+   "end": 17.432,
+   "cap": "Wait \u2014 they're not gone?"
+  },
+  {
+   "sp": "cla",
+   "start": 17.932,
+   "end": 19.78,
+   "cap": "Not gone. Watch."
+  },
+  {
+   "sp": "cla",
+   "start": 20.13,
+   "end": 24.258,
+   "cap": "Recover. Lease. Protect."
+  },
+  {
+   "sp": "cla",
+   "start": 24.608,
+   "end": 27.248,
+   "cap": "63 lost \u2192 0."
+  },
+  {
+   "sp": "dev",
+   "start": 27.748,
+   "end": 30.316,
+   "cap": "...everything is back."
+  }
+ ]
+}

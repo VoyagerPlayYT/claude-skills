@@ -1,0 +1,113 @@
+{
+ "slug": "api",
+ "total": 32.5,
+ "fixAt": 20.476,
+ "metric": {
+  "label": "LATENCY",
+  "from": "3200ms",
+  "to": "80ms"
+ },
+ "lines": [
+  {
+   "bad": [
+    [
+     "users.map(u => db.get(u.id))",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "db.getMany(ids) // 1 trip",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "N+1 QUERY"
+  },
+  {
+   "bad": [
+    [
+     "SELECT * FROM orders",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "INDEX (user_id) added",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "NO INDEX"
+  },
+  {
+   "bad": [
+    [
+     "no cache",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "cache(60s)",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "EVERY REQUEST"
+  }
+ ],
+ "beats": [
+  {
+   "sp": "dev",
+   "start": 0.3,
+   "end": 2.868,
+   "cap": "Why is my app so slow?"
+  },
+  {
+   "sp": "dev",
+   "start": 3.218,
+   "end": 6.098,
+   "cap": "One page takes 3 seconds."
+  },
+  {
+   "sp": "cla",
+   "start": 6.598,
+   "end": 10.126,
+   "cap": "You query inside a loop."
+  },
+  {
+   "sp": "cla",
+   "start": 10.476,
+   "end": 14.412,
+   "cap": "No index. No cache."
+  },
+  {
+   "sp": "dev",
+   "start": 14.912,
+   "end": 18.032,
+   "cap": "Same work, a thousand times."
+  },
+  {
+   "sp": "cla",
+   "start": 18.532,
+   "end": 20.476,
+   "cap": "It did. One moment."
+  },
+  {
+   "sp": "cla",
+   "start": 20.826,
+   "end": 24.474,
+   "cap": "Batch. Index. Cache."
+  },
+  {
+   "sp": "cla",
+   "start": 24.824,
+   "end": 27.728,
+   "cap": "3200ms \u2192 80ms."
+  },
+  {
+   "sp": "dev",
+   "start": 28.228,
+   "end": 30.1,
+   "cap": "...it's instant now."
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "slug": "ci",
+ "total": 30.58,
+ "fixAt": 18.964,
+ "metric": {
+  "label": "CI PIPELINE",
+  "from": "FAILED",
+  "to": "PASSED"
+ },
+ "lines": [
+  {
+   "bad": [
+    [
+     "Type 'string' not 'number'",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "Number(input)",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "TYPE ERROR"
+  },
+  {
+   "bad": [
+    [
+     "Cannot find module 'zod'",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "npm i zod",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "MISSING DEP"
+  },
+  {
+   "bad": [
+    [
+     "test timeout 5000ms",
+     "#d6dcea"
+    ]
+   ],
+   "good": [
+    [
+     "await + mock",
+     "#b6f0c8"
+    ]
+   ],
+   "tag": "FLAKY TEST"
+  }
+ ],
+ "beats": [
+  {
+   "sp": "dev",
+   "start": 0.3,
+   "end": 3.204,
+   "cap": "Why does my build keep failing?"
+  },
+  {
+   "sp": "dev",
+   "start": 3.554,
+   "end": 6.65,
+   "cap": "Red for 2 hours."
+  },
+  {
+   "sp": "cla",
+   "start": 7.15,
+   "end": 10.39,
+   "cap": "Line 41: string vs number."
+  },
+  {
+   "sp": "cla",
+   "start": 10.74,
+   "end": 13.212,
+   "cap": "A package was never installed."
+  },
+  {
+   "sp": "dev",
+   "start": 13.712,
+   "end": 15.632,
+   "cap": "So it never had a chance."
+  },
+  {
+   "sp": "cla",
+   "start": 16.132,
+   "end": 18.964,
+   "cap": "Small fixes. Watch."
+  },
+  {
+   "sp": "cla",
+   "start": 19.314,
+   "end": 23.514,
+   "cap": "Parse. Install. Stabilize."
+  },
+  {
+   "sp": "cla",
+   "start": 23.864,
+   "end": 25.736,
+   "cap": "Red \u2192 green."
+  },
+  {
+   "sp": "dev",
+   "start": 26.236,
+   "end": 28.18,
+   "cap": "...it passed. Finally."
+  }
+ ]
+}

@@ -1,0 +1,279 @@
+<title>Рост +10 см в день</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Rubik:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one cinema-dark reading column; a sticky letterbox bar holds the language switch; scenes read like a shot list. */
+:root{
+  --night:#0f131b; --panel:#171c27; --panel-2:#1e2532; --line:#2b3344;
+  --text:#ebe5da; --muted:#9aa3b4; --amber:#f2a24a; --amber-soft:rgba(242,162,74,.14);
+  --cool:#7fb3e6; --pink:#e88aa8;
+  --f-display:"Unbounded","Rubik",system-ui,sans-serif;
+  --f-body:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+body{background:var(--night);color:var(--text);font-family:var(--f-body);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#07090d}
+*{box-sizing:border-box}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+
+/* letterbox bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#07090d;border-bottom:1px solid var(--line)}
+.bar-in{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar nav{display:flex;gap:4px;flex-wrap:wrap}
+.bar nav a{color:var(--muted);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:999px}
+.bar nav a:hover,.bar nav a:focus-visible{color:var(--text);background:var(--panel-2);outline:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--panel)}
+.seg button{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--amber);color:#1a1206}
+.seg button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+/* hero */
+header.hero{padding-block:48px 28px;display:grid;gap:14px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,5.4vw,52px);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--amber);text-shadow:0 0 28px rgba(242,162,74,.45)}
+.sub{font-family:var(--f-display);font-weight:500;font-size:clamp(16px,2.4vw,22px);color:var(--muted);margin:0}
+.logline{max-width:68ch;color:var(--text);opacity:.9;margin:4px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.fact{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);border-radius:6px;padding:5px 9px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fact b{color:var(--text);font-weight:600}
+
+section{padding-top:44px;scroll-margin-top:70px}
+h2{font-family:var(--f-display);font-weight:500;font-size:22px;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 18px;max-width:68ch;font-size:14px}
+
+/* cast table */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;background:var(--panel)}
+tr:last-child td{border-bottom:0}
+td.who{font-weight:600;white-space:nowrap}
+.file{font-family:var(--f-mono);font-size:12.5px;color:var(--amber)}
+.mute{color:var(--muted)}
+
+/* voice cards */
+.voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.vcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:14px;min-width:0}
+.vhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.vhead h3{margin:0;font-size:17px;font-weight:600}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0;font-size:13.5px}
+dt{color:var(--muted);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.04em;padding-top:2px}
+dd{margin:0;min-width:0}
+.prompt{background:var(--night);border:1px dashed var(--line);border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.5}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px;background:var(--amber-soft);color:var(--amber);border:1px solid rgba(242,162,74,.35);user-select:none}
+.btn:hover{background:rgba(242,162,74,.24)}
+.btn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.btn.done{background:var(--amber);color:#1a1206}
+
+/* scenes */
+.scenes{display:grid;gap:14px}
+.scene{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.scene-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;background:#07090d;border-bottom:1px solid var(--line)}
+.sid{font-family:var(--f-mono);font-weight:600;color:var(--amber)}
+.tc{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.part{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.hud{margin-left:auto;font-family:var(--f-display);font-size:11.5px;font-weight:500;letter-spacing:.04em;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(242,162,74,.4);color:var(--text)}
+.scene-body{padding:14px 16px;display:grid;gap:14px}
+.scene-body > .frame{font-size:15px;margin:0}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px 18px;font-size:13px}
+.spec div span{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lines{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.ln{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:baseline}
+.spk{font-size:12.5px;font-weight:600;color:var(--muted)}
+.spk[data-s="mom"]{color:var(--pink)} .spk[data-s="max"]{color:var(--cool)} .spk[data-s="doctor"]{color:#9ad1c0} .spk[data-s="anchor"]{color:#c8b8f0} .spk[data-s="narrator"]{color:var(--text)}
+.say{min-width:0}
+.tone{display:block;font-size:12.5px;color:var(--amber);font-style:italic;margin-bottom:2px}
+.hold{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);margin-left:8px;white-space:nowrap}
+.silent{color:var(--muted);font-style:italic;font-size:14px}
+.nosel,.spk,.tone,.hold,.sid,.tc{user-select:none;-webkit-user-select:none}
+
+/* full text */
+.fullbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fullbox-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:#07090d}
+.fullbox-top .tc{font-size:12px}
+.fulltext{padding:16px;display:grid;gap:10px;max-height:560px;overflow:auto}
+.fulltext p{margin:0;max-width:72ch}
+.fulltext .tag{display:inline-block;width:110px;font-size:11.5px;color:var(--muted);font-weight:600;vertical-align:top}
+.pspk{display:grid;gap:16px}
+.pblock{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pblock .fullbox-top h3{margin:0;font-size:16px}
+.pblock .meta{font-size:12.5px;color:var(--muted);flex-basis:100%}
+.pline{display:grid;grid-template-columns:44px 1fr;gap:10px}
+.pline .sid{font-size:12px;padding-top:2px}
+
+@media (max-width:560px){
+  .ln{grid-template-columns:1fr;gap:2px}
+  .fulltext .tag{display:block;width:auto}
+  .hud{margin-left:0}
+  dl{grid-template-columns:1fr;gap:2px 0} dd{margin-bottom:6px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="bar"><div class="bar-in">
+  <nav aria-label="Разделы">
+    <a href="#cast">Персонажи</a><a href="#voices">Голоса для ИИ</a><a href="#scenes">Сцены</a><a href="#full">Весь текст</a><a href="#byspeaker">По персонажам</a>
+  </nav>
+  <div class="seg" role="group" aria-label="Язык текста">
+    <button type="button" id="lang-ru" data-lang="ru" aria-pressed="true">Русский</button>
+    <button type="button" id="lang-en" data-lang="en" aria-pressed="false">English</button>
+  </div>
+</div></div>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">What if · кино-стикмен · сценарий</div>
+    <h1 id="t-ru"></h1>
+    <p class="sub" id="t-en"></p>
+    <p class="logline" id="logline"></p>
+    <div class="facts" id="facts"></div>
+  </header>
+
+  <section id="cast">
+    <h2>Персонажи и голоса</h2>
+    <p class="lead">Каждый голос записывается отдельным файлом. Имя файла важно: по нему реплики сами встанут на место.</p>
+    <div class="tbl"><table><thead><tr><th>Кто</th><th>Роль</th><th>Внешность</th><th>Голос</th><th>Файл</th></tr></thead><tbody id="cast-body"></tbody></table></div>
+  </section>
+
+  <section id="voices">
+    <h2>Голоса для ИИ-озвучки</h2>
+    <p class="lead">Скопируй промпт в генератор голоса (например, Voice Design), затем вставь реплики из блока «Текст по персонажам». Переключатель языка сверху меняет и параметры, и промпт.</p>
+    <div class="voices" id="voice-cards"></div>
+  </section>
+
+  <section id="scenes">
+    <h2>Сценарий по сценам</h2>
+    <p class="lead">Тайминг ориентировочный: точные границы сцен считаются по готовой озвучке. Оранжевым отмечена интонация, её не нужно читать вслух.</p>
+    <div class="scenes" id="scene-list"></div>
+  </section>
+
+  <section id="full">
+    <h2>Весь текст</h2>
+    <p class="lead">Кнопка копирует только то, что читается вслух, по порядку. Имена и пометки остаются на странице.</p>
+    <div class="fullbox">
+      <div class="fullbox-top"><span class="tc" id="full-count"></span><button class="btn" type="button" id="copy-full">Копировать весь текст</button></div>
+      <div class="fulltext" id="full-text"></div>
+    </div>
+  </section>
+
+  <section id="byspeaker">
+    <h2>Текст по персонажам</h2>
+    <p class="lead">Для записи по одному голосу: все реплики персонажа подряд. Номер сцены слева не копируется.</p>
+    <div class="pspk" id="per-speaker"></div>
+  </section>
+</main>
+
+<script>
+const DATA = {"slug": "grow-10cm", "lang": "ru", "duration": "9:00", "title": {"ru": "Что если ты рос на 10 см каждый день?", "en": "What If You Grew 10 cm Every Day?"}, "titleCard": {"ru": "ЧТО ЕСЛИ ТЫ РОС НА |10 СМ| КАЖДЫЙ ДЕНЬ?", "en": "WHAT IF YOU GREW |10 CM| EVERY DAY?"}, "logline": {"ru": "Обычный 25-летний парень начинает расти на 10 сантиметров в сутки. Баскетбол и слава сменяются тесными дверями, страхом города и больным сердцем, а через тысячу дней единственным местом, где ему не тесно, становится океан.", "en": "An ordinary 25-year-old starts growing ten centimeters a day. Basketball and fame give way to doors that don't fit, a frightened city and a failing heart, until, a thousand days later, the only place with enough room is the ocean."}, "speakers": [{"id": "narrator", "name": {"ru": "Рассказчик", "en": "Narrator"}, "role": {"ru": "Голос за кадром, ведёт историю во втором лице", "en": "Voice-over, tells the story in second person"}, "look": {"ru": "В кадре не появляется", "en": "Never on screen"}, "file": "narrator.mp3", "voice": {"ru": {"gender": "мужской", "age": "28–35 лет", "timbre": "низкий, бархатный, с лёгкой хрипотцой", "pace": "медленный, ~110 слов/мин, паузы 0,7–1,5 с между фразами", "intonation": "ровная, доверительная, понижение в конце фраз, без дикторской торжественности", "mood": "в начале спокойный и любопытный, в середине тревожный, в финале тёплый и грустный", "accent": "чистый русский, мягкая дикция", "delivery": "близко к микрофону, вполголоса, как рассказ другу ночью", "prompt": "Мужской голос, около 30 лет, низкий бархатный тембр с лёгкой хрипотцой. Говорит медленно и доверительно, близко к микрофону, почти вполголоса, с длинными паузами между короткими фразами. Интонация ровная, к концу фраз понижается; настроение спокойное, местами тревожное, в финале тёплое и грустное. Чистый русский язык, студийное качество, без эха."}, "en": {"gender": "male", "age": "28–35", "timbre": "deep, velvety, slightly husky", "pace": "slow, ~120 wpm, 0.7–1.5 s pauses between sentences", "intonation": "even and intimate, falling at the end of phrases, no announcer drama", "mood": "calm and curious at first, uneasy in the middle, warm and melancholic at the end", "accent": "neutral American, soft articulation", "delivery": "close-mic, low voice, like telling a friend a story late at night", "prompt": "A 30-year-old American man with a deep, velvety, slightly husky voice. He speaks slowly and intimately, close to the mic, almost under his breath, leaving long pauses between short sentences. Even, falling intonation: calm and curious at first, uneasy later, warm and melancholic by the end. Cinematic documentary narrator, studio quality, no reverb."}}}, {"id": "mom", "name": {"ru": "Мама", "en": "Mom"}, "role": {"ru": "Мама героя, отмечает его рост на косяке двери", "en": "The hero's mother, marks his height on the doorframe"}, "look": {"ru": "Невысокая, бордовый кардиган, волосы в пучок, очки", "en": "Short, burgundy cardigan, hair in a bun, glasses"}, "file": "mom.mp3", "voice": {"ru": {"gender": "женский", "age": "50–58 лет", "timbre": "тёплый, средней высоты, чуть надтреснутый", "pace": "средний, ~120 слов/мин, паузы перед важными словами", "intonation": "мягкая, заботливая, с улыбкой в голосе, местами дрожит", "mood": "сначала весёлое удивление, потом тревога, которую она прячет, в финале нежность сквозь слёзы", "accent": "чистый русский, домашняя разговорная речь", "delivery": "тихо, по-домашнему, как разговор на кухне", "prompt": "Женский голос, 55 лет, тёплый тембр средней высоты, чуть надтреснутый. Говорит мягко и заботливо, с улыбкой в голосе, в эмоциональных местах голос слегка дрожит. Настроение: весёлое удивление, затем спрятанная тревога, в финале нежность сквозь слёзы. Домашняя разговорная русская речь, тихо, близко к микрофону, студийное качество."}, "en": {"gender": "female", "age": "50–58", "timbre": "warm, mid-pitched, slightly worn", "pace": "moderate, ~125 wpm, small pauses before key words", "intonation": "soft and caring, a smile in the voice, trembles at emotional moments", "mood": "amused surprise, then worry she tries to hide, tender through tears at the end", "accent": "warm Midwestern American", "delivery": "quiet and homely, like talking at the kitchen table", "prompt": "A 55-year-old American mother with a warm, mid-pitched, slightly worn voice. Soft and caring, with a smile you can hear; her voice trembles a little at emotional moments. Starts amused, then hides her worry, and ends tender and teary. Quiet, homely, kitchen-table delivery, close-mic, studio quality."}}}, {"id": "max", "name": {"ru": "Макс", "en": "Max"}, "role": {"ru": "Лучший друг, снимает героя на телефон", "en": "Best friend, films the hero on his phone"}, "look": {"ru": "Худой, голубая бейсболка, белая футболка, баскетбольный мяч", "en": "Skinny, light-blue cap, white T-shirt, basketball"}, "file": "max.mp3", "voice": {"ru": {"gender": "мужской", "age": "22–27 лет", "timbre": "средне-высокий, звонкий, живой", "pace": "быстрый, ~150 слов/мин, короткие паузы", "intonation": "энергичная, с шутливыми подъёмами в конце фраз", "mood": "в начале восторг и бравада, потом неловкость и вина, в конце искренность", "accent": "молодёжная разговорная русская речь", "delivery": "на площадке громко, с уличным эхом; на ладони героя тихо и неловко", "prompt": "Мужской голос, 24 года, звонкий живой тембр средней высоты. Говорит быстро и энергично, с шутливыми подъёмами интонации. В начале восторг и бравада, позже неловкость и чувство вины, в конце искренность. Молодёжная разговорная русская речь, студийное качество."}, "en": {"gender": "male", "age": "22–27", "timbre": "bright, lively, mid-high", "pace": "fast, ~155 wpm, short pauses", "intonation": "energetic, playful upward inflections", "mood": "thrilled and cocky at first, then awkward and guilty, sincere at the end", "accent": "casual West Coast American", "delivery": "loud outdoors with court echo early on; quiet and awkward later", "prompt": "A 24-year-old American guy with a bright, lively, mid-high voice. Fast and energetic with playful upward inflections. Thrilled and cocky at first, later awkward and guilty, finally sincere. Casual West Coast speech, studio quality."}}}, {"id": "doctor", "name": {"ru": "Доктор Орлова", "en": "Dr. Orlova"}, "role": {"ru": "Врач, потом руководитель научной группы", "en": "Doctor, later head of the research team"}, "look": {"ru": "Высокая, белый халат, гладкий хвост, планшет в руке", "en": "Tall, white coat, sleek ponytail, tablet in hand"}, "file": "doctor.mp3", "voice": {"ru": {"gender": "женский", "age": "40–48 лет", "timbre": "низковатый, сухой, чистый", "pace": "размеренный, ~115 слов/мин, паузы перед диагнозами", "intonation": "сдержанная и точная, без лишних эмоций", "mood": "профессиональное спокойствие, затем растерянность, в конце тихая усталость и сочувствие", "accent": "чистый русский, чёткая дикция", "delivery": "тихо, в больничной тишине, близко к микрофону", "prompt": "Женский голос, 45 лет, низковатый сухой чистый тембр. Говорит размеренно и точно, делает паузы перед важными словами. Профессиональное спокойствие, за которым постепенно проступают растерянность, усталость и сочувствие. Чистый русский язык, чёткая дикция, тихая подача, студийное качество."}, "en": {"gender": "female", "age": "40–48", "timbre": "low-ish, dry, clear", "pace": "measured, ~120 wpm, pauses before bad news", "intonation": "restrained and precise", "mood": "professional calm, then uncertainty, finally quiet exhaustion and sympathy", "accent": "light British (RP), crisp diction", "delivery": "quiet, hospital-room hush, close-mic", "prompt": "A 45-year-old British woman doctor with a low, dry, clear voice. Measured and precise, pausing before bad news. Professional calm that slowly gives way to uncertainty, exhaustion and quiet sympathy. Crisp RP diction, quiet delivery, studio quality."}}}, {"id": "anchor", "name": {"ru": "Ведущий новостей", "en": "News Anchor"}, "role": {"ru": "Голос из телевизора, реакция мира", "en": "Voice from the TV, the world's reaction"}, "look": {"ru": "Только на экране телевизора: серый пиджак, галстук", "en": "Only on a TV screen: grey suit, tie"}, "file": "anchor.mp3", "voice": {"ru": {"gender": "мужской", "age": "40–50 лет", "timbre": "поставленный, звучный, средне-низкий", "pace": "чёткий, ~140 слов/мин, ровные паузы", "intonation": "новостная, ударения на цифрах, нейтральная", "mood": "деловой и нейтральный; в последних выпусках сдержанное волнение", "accent": "эталонная дикторская русская речь", "delivery": "телевизионная подача, как будто звучит из динамика", "prompt": "Мужской голос, 45 лет, поставленный звучный тембр средне-низкой высоты. Классическая подача ведущего новостей: чётко, ровно, с ударениями на цифрах. Нейтральный деловой тон, в последних выпусках слышно сдержанное волнение. Эталонная дикторская русская речь, студийное качество."}, "en": {"gender": "male", "age": "40–50", "timbre": "polished, resonant, mid-low", "pace": "crisp, ~150 wpm, even pauses", "intonation": "broadcast news cadence, stress on numbers", "mood": "neutral and businesslike; restrained emotion in the final reports", "accent": "General American broadcast", "delivery": "TV news read, as if heard through a television speaker", "prompt": "A 45-year-old American TV news anchor with a polished, resonant, mid-low voice. Crisp broadcast cadence with stress on the numbers. Neutral and businesslike, with restrained emotion in the final reports. Studio quality."}}}], "hero": {"ru": "Ты — главный герой, без голоса. Чёрный силуэт, оранжевая толстовка с капюшоном и тёмные джинсы на весь ролик, тёплый контровой свет.", "en": "You are the silent hero. Black silhouette, orange hoodie and dark jeans for the whole film, warm rim light."}, "scenes": [{"id": "S01", "time": "0:00–0:04", "part": "Хук", "hud": "", "frame": "Экстремальный крупный план: огромный глаз заглядывает в окно двенадцатого этажа. Внутри девочка роняет ложку.", "shot": "ЭКП, изнутри квартиры наружу", "light": "Ночь, тёплый свет кухни, холодный лунный контровой на глазу", "action": "Зрачок сужается, ложка падает", "sound": "Сердцебиение, удар на склейке, звон ложки", "lines": [{"speaker": "narrator", "ru": "Ты заглядываешь в окно двенадцатого этажа.", "en": "You're looking into a twelfth-floor window."}]}, {"id": "S02", "time": "0:04–0:08", "part": "Хук", "hud": "", "frame": "Деталь: рулетка на асфальте тянется вверх, цифры мелькают 30… 34… 38 м.", "shot": "Деталь снизу вверх, проводка по ленте", "light": "Фонарь, оранжевый блик на ленте", "action": "Лента разматывается, фокус-кольцо на цифре 38,3", "sound": "Треск рулетки, свуш", "lines": [{"speaker": "narrator", "ru": "Стоя на земле.", "en": "From the ground.", "tone": {"ru": "после паузы, тихо", "en": "after a beat, quietly"}}]}, {"id": "S03", "time": "0:08–0:15", "part": "Хук", "hud": "", "frame": "Общий план снизу: силуэт гиганта среди многоэтажек, вертолёт с прожектором.", "shot": "Нижний ракурс, медленный наезд", "light": "Луч прожектора, окна домов, контровой тёплый", "action": "Гигант медленно поворачивает голову к камере", "sound": "Вертолёт, низкий гул, нарастание", "lines": [{"speaker": "narrator", "ru": "Каждый день. Без выходных.", "en": "Every single day. No days off."}, {"speaker": "narrator", "ru": "И завтра ты станешь ещё на десять сантиметров выше.", "en": "And tomorrow, you'll be ten centimeters taller.", "hold": 1}]}, {"id": "S04", "time": "0:15–0:19", "part": "Титул", "hud": "", "frame": "Титул на тёмном фоне с тёплым свечением, «10 СМ» выделено.", "shot": "Титульная карта", "light": "Тёплое свечение за текстом", "action": "Влетает с ударом за 0,3 с, уходит размытием", "sound": "Удар, хвост реверберации", "lines": []}, {"id": "S05", "time": "0:19–0:40", "part": "Глава 1", "hud": "ДЕНЬ 1 · 190 СМ", "frame": "Коридор квартиры. Дверной косяк с детскими отметками карандашом. Мама на цыпочках ставит новую черту.", "shot": "Деталь отметок → средний план из-за плеча мамы", "light": "Утро, тёплая лампа в коридоре, контровой из окна кухни", "action": "Карандаш ползёт выше всех детских отметок, мама удивлённо смотрит вверх", "sound": "Скрип карандаша, тиканье часов, утренний эмбиент", "lines": [{"speaker": "narrator", "ru": "Всё начинается с дверного косяка. Мама с детства отмечала на нём твой рост.", "en": "It all starts with a doorframe. Mom has marked your height on it since you were little."}, {"speaker": "mom", "ru": "Сто девяносто? Тебе двадцать пять. Ты перестал расти ещё в школе.", "en": "A hundred and ninety? You're twenty-five. You stopped growing back in school.", "tone": {"ru": "удивлённо, со смешком", "en": "surprised, chuckling"}}, {"speaker": "narrator", "ru": "Ты смеёшься. Наверное, карандаш соскользнул.", "en": "You laugh. The pencil must have slipped.", "hold": 1.5}]}, {"id": "S06", "time": "0:40–0:58", "part": "Глава 1", "hud": "ДЕНЬ 3 · 210 СМ", "frame": "Баскетбольная площадка вечером под фонарём. Макс пасует, герой кладёт мяч в кольцо, не отрываясь от земли.", "shot": "Общий план → медленно сверху, POV-кадр с телефона Макса", "light": "Фонарь с конусом света, сумерки, мошки в луче", "action": "Пас, бросок без прыжка, Макс хватается за голову и снимает", "sound": "Удары мяча, сетка, шаги по асфальту", "lines": [{"speaker": "narrator", "ru": "Через три дня тебе больше не нужно прыгать.", "en": "Three days later, you don't need to jump anymore."}, {"speaker": "max", "ru": "Ты даже не прыгнул! Ты просто положил мяч в кольцо!", "en": "You didn't even jump! You just put the ball in the hoop!", "tone": {"ru": "кричит в восторге", "en": "yelling, thrilled"}}, {"speaker": "narrator", "ru": "Макс снимает всё на телефон. Ты чувствуешь себя суперзвездой. Пока.", "en": "Max films everything. You feel like a superstar. For now."}]}, {"id": "S07", "time": "0:58–1:18", "part": "Глава 1", "hud": "ДЕНЬ 5 · 2,3 М", "frame": "Кухня. Мама за старой швейной машинкой, на столе распоротые джинсы и рулон ткани. Герой сидит на полу, колени у подбородка.", "shot": "Деталь иглы машинки → средний план мамы → герой на полу", "light": "Тёплая настольная лампа, вечер за окном", "action": "Мама отмеряет сантиметром, строчит, протягивает удлинённые джинсы", "sound": "Стрёкот машинки, ножницы, чайник", "lines": [{"speaker": "narrator", "ru": "На пятый день джинсы становятся шортами. Рукава толстовки заканчиваются у локтей. Мама достаёт швейную машинку, которую не трогала двадцать лет.", "en": "By day five, your jeans are shorts. Your hoodie sleeves stop at your elbows. Mom pulls out the sewing machine she hasn't touched in twenty years."}, {"speaker": "mom", "ru": "Сантиметр туда, сантиметр сюда. Я тебе сразу на неделю вперёд пришью.", "en": "A centimeter here, a centimeter there. I'll sew you a week ahead.", "tone": {"ru": "бодро, с иголками в зубах", "en": "cheerfully, pins in her mouth"}}]}, {"id": "S08", "time": "1:18–1:38", "part": "Глава 1", "hud": "ДЕНЬ 7 · 2,5 М", "frame": "Квартира становится тесной: люстра у лица, дверной проём по плечи, ноги свисают с кровати.", "shot": "Сверху на кровать → из-за плеча в проёме → деталь люстры", "light": "Вечер, люстра раскачивается, тени гуляют по стенам", "action": "Удар лбом о люстру, проход в дверь боком, мама в проёме кухни", "sound": "Звон люстры, скрип кровати, глухой удар", "lines": [{"speaker": "narrator", "ru": "Седьмой день. Квартира становится кукольной. Ты бьёшься лбом о люстру. В дверь проходишь боком и на полусогнутых. Кровать заканчивается у тебя под коленями.", "en": "Day seven. Your apartment turns into a dollhouse. You hit your head on the light. You squeeze through doors sideways, knees bent. Your bed ends at the back of your knees."}, {"speaker": "mom", "ru": "Я записала тебя к врачу. На завтра. И не спорь.", "en": "I booked you a doctor. Tomorrow. Don't argue.", "tone": {"ru": "тревожно, стараясь говорить спокойно", "en": "worried, trying to stay calm"}}]}, {"id": "S09", "time": "1:38–1:58", "part": "Глава 1", "hud": "ДЕНЬ 8 · 2,6 М", "frame": "Кабинет врача. Герой сидит на полу, голова выше шкафов. Доктор Орлова у светового короба с рентгеном.", "shot": "Деталь рентгена → крупный план лица доктора → общий", "light": "Холодный свет короба, жалюзи, синий контровой", "action": "Доктор долго смотрит на снимок, опускает руку", "sound": "Гул лампы, тиканье, тишина перед репликой", "lines": [{"speaker": "doctor", "ru": "Растут все кости. Одновременно. Сердце тоже.", "en": "All of your bones are growing. At the same time. Your heart too.", "tone": {"ru": "ровно, глядя в снимок", "en": "flatly, studying the X-ray"}}, {"speaker": "narrator", "ru": "Ты ждёшь, что она скажет, когда это закончится.", "en": "You wait for her to tell you when it stops."}, {"speaker": "doctor", "ru": "Я не знаю, как это остановить. Я даже не знаю, почему это началось.", "en": "I don't know how to stop it. I don't even know why it started.", "tone": {"ru": "осторожно, после паузы", "en": "carefully, after a pause"}, "hold": 2}]}, {"id": "S10", "time": "1:58–2:15", "part": "Глава 1", "hud": "ДЕНЬ 10 · 2,8 М", "frame": "Спальня ночью. Герой лежит на матрасах на полу, ноги в коридоре. Глаза открыты.", "shot": "ЭКП открытого глаза → сверху на всю фигуру", "light": "Лунный свет из окна, полосы жалюзи, холодный контровой", "action": "Пальцы медленно сжимаются, слышно щелчки суставов", "sound": "Тишина, тихие щелчки, далёкая электричка", "lines": [{"speaker": "narrator", "ru": "Ночью ты не можешь уснуть. Ты слышишь, как тихо щёлкают суставы. Как будто внутри тебя кто-то медленно раздвигает стены. Утром матрас снова становится короче.", "en": "At night you can't sleep. You hear your joints quietly clicking. As if someone inside you is slowly pushing the walls apart. By morning, the mattress is shorter again.", "tone": {"ru": "тихо, почти шёпотом", "en": "softly, almost a whisper"}, "hold": 1.5}]}, {"id": "S11", "time": "2:15–2:31", "part": "Глава 2", "hud": "ДЕНЬ 14 · 3,2 М", "frame": "Остановка вечером. Двери автобуса закрываются перед героем. Люди фотографируют со вспышками.", "shot": "Из салона автобуса через стекло", "light": "Холодный свет остановки, вспышки телефонов", "action": "Двери шипят и закрываются, автобус уезжает", "sound": "Шипение дверей, щелчки камер, шум улицы", "lines": [{"speaker": "narrator", "ru": "Две недели. В автобус ты больше не помещаешься. Люди на остановке фотографируют тебя, как памятник.", "en": "Two weeks. You no longer fit on the bus. People at the stop take pictures of you like you're a monument."}, {"speaker": "narrator", "ru": "Водитель смотрит на тебя долго. А потом просто закрывает двери.", "en": "The driver stares at you for a long moment. Then he just closes the doors."}]}, {"id": "S12", "time": "2:31–2:38", "part": "Глава 2", "hud": "", "frame": "Деталь: экран телефона, видео Макса, счётчик просмотров 12 тыс. → 4 млн.", "shot": "Деталь экрана, лёгкий наезд", "light": "Свечение экрана в темноте", "action": "Цифры крутятся, фокус-кольцо на «4 млн»", "sound": "Уведомления одно за другим, ускоряются", "lines": [{"speaker": "narrator", "ru": "К вечеру видео Макса набирает четыре миллиона просмотров.", "en": "By evening, Max's video has four million views."}]}, {"id": "S13", "time": "2:38–2:56", "part": "Глава 2", "hud": "", "frame": "Кухня ночью. На телевизоре выпуск новостей с кадром героя. Мама за столом.", "shot": "Через плечо мамы на экран → крупный план её рук", "light": "Синий свет телевизора, тёплая лампа над столом", "action": "Мама берёт пульт и выключает телевизор, кухня темнеет", "sound": "Звук из динамика ТВ, щелчок, тишина, холодильник", "lines": [{"speaker": "anchor", "ru": "Двадцатипятилетний житель города растёт на десять сантиметров в сутки. Врачи не могут объяснить это явление.", "en": "A twenty-five-year-old local man is growing ten centimeters a day. Doctors cannot explain it.", "tone": {"ru": "новостная подача, ударение на цифрах", "en": "news delivery, stress on the numbers"}}, {"speaker": "narrator", "ru": "Мама выключает телевизор.", "en": "Mom turns off the TV."}, {"speaker": "mom", "ru": "Ничего. Мы что-нибудь придумаем.", "en": "It's okay. We'll figure something out.", "tone": {"ru": "тихо, уверенно", "en": "quietly, firmly"}, "hold": 1}]}, {"id": "S14", "time": "2:56–3:12", "part": "Глава 2", "hud": "ДЕНЬ 21 · 3,9 М", "frame": "Офис open space. Герой сидит на полу между сдвинутыми столами, ноутбук на коленях как телефон. Обломки стула.", "shot": "Общий сверху → деталь обломков стула", "light": "Холодные офисные лампы, вечер за окнами", "action": "Коллеги оглядываются, начальник указывает на дверь", "sound": "Хруст стула, клавиатуры, офисный гул", "lines": [{"speaker": "narrator", "ru": "Три недели. На работе тебе сдвигают два стола в один. Стул ломается в первый же день. Начальник говорит, что ты отвлекаешь коллег. Тебя переводят на удалёнку. Навсегда.", "en": "Three weeks. At work they push two desks together for you. Your chair breaks on day one. Your boss says you're distracting everyone. You're moved to remote work. Permanently."}]}, {"id": "S15", "time": "3:12–3:41", "part": "Глава 3", "hud": "ДЕНЬ 30 · 4,8 М", "frame": "Двор многоэтажки ночью. Герой сидит под брезентом, голова на уровне второго этажа. Мама несёт кастрюлю, Макс сидит рядом с мячом.", "shot": "Общий двора → средний план мамы с кастрюлей → крупный план ладони героя", "light": "Фонарь во дворе, окна домов, тёплый контровой от кастрюли-пара", "action": "Мама ставит кастрюлю на ладонь, суп исчезает за один глоток; Макс крутит мяч", "sound": "Ночной двор, сверчки, далёкая машина, хлопок брезента", "lines": [{"speaker": "narrator", "ru": "Месяц. Дома ты больше не живёшь. Ты живёшь во дворе, под брезентом. Каждый вечер мама выносит тебе кастрюлю супа. Для тебя это одна ложка.", "en": "One month. You don't live inside anymore. You live in the yard, under a tarp. Every evening Mom brings you a pot of soup. To you, it's one spoonful."}, {"speaker": "max", "ru": "Зато теперь ты точно самый высокий в лиге. Только мяч у тебя размером с апельсин.", "en": "Hey, at least you're the tallest guy in the league now. The ball's just the size of an orange.", "tone": {"ru": "пытается шутить", "en": "trying to joke"}}, {"speaker": "narrator", "ru": "Ты улыбаешься. Но Макс приходит всё реже.", "en": "You smile. But Max comes by less and less.", "hold": 1.5}]}, {"id": "S16", "time": "3:41–3:56", "part": "Глава 3", "hud": "ДЕНЬ 45 · 6,3 М", "frame": "Двор ночью. Герой лежит на спине, телефон на груди светится. Экран для его пальца меньше почтовой марки.", "shot": "Деталь экрана с комментариями → крупный план лица в свете экрана", "light": "Холодное свечение телефона, окна домов гаснут одно за другим", "action": "Комментарии всплывают, палец переворачивает телефон экраном вниз", "sound": "Звуки уведомлений, потом тишина и ветер", "lines": [{"speaker": "narrator", "ru": "Ночью ты читаешь комментарии. Фейк. Монстр. Его надо изучать. Ты переворачиваешь телефон экраном вниз. Экран для твоего пальца теперь меньше почтовой марки.", "en": "At night you read the comments. Fake. Monster. Somebody should study it. You turn the phone face down. To your finger, the screen is now smaller than a postage stamp.", "tone": {"ru": "холодно, с паузами между словами", "en": "flat, pausing between the words"}, "hold": 1.5}]}, {"id": "S17", "time": "3:56–4:25", "part": "Глава 3", "hud": "ДЕНЬ 60 · 7,8 М", "frame": "Старый самолётный ангар. Герой стоит в полный рост. Вокруг учёные, провода, мониторы, датчики на руках.", "shot": "Проводка вдоль провода от пола к лицу героя", "light": "Промышленные прожекторы, пыль в лучах, холодный контровой", "action": "Доктор Орлова с планшетом поднимает голову к герою", "sound": "Гул ангара, писк мониторов, эхо шагов", "lines": [{"speaker": "narrator", "ru": "Через два месяца тебя перевозят в старый самолётный ангар. Здесь можно стоять. Вокруг учёные, провода и камеры.", "en": "Two months in, they move you into an old aircraft hangar. Here you can stand up. Scientists, cables and cameras all around you."}, {"speaker": "narrator", "ru": "Тебя взвешивают на грузовых весах. Кровь берут шприцем размером с огнетушитель.", "en": "They weigh you on truck scales. They draw your blood with a syringe the size of a fire extinguisher."}, {"speaker": "doctor", "ru": "Когда рост удваивается, вес растёт в восемь раз. Скелет пока держит. Пока.", "en": "When your height doubles, your weight goes up eight times. Your skeleton is holding. For now.", "tone": {"ru": "сухо, по-деловому", "en": "dry, matter-of-fact"}}, {"speaker": "narrator", "ru": "«Пока». Теперь ты слышишь это слово каждый день.", "en": "“For now.” You hear those words every day."}]}, {"id": "S18", "time": "4:25–4:53", "part": "Глава 3", "hud": "ДЕНЬ 90 · 10,8 М", "frame": "Ночная трасса. Гигант перешагивает дорогу. Машины тормозят, фары, люди выбегают.", "shot": "Из машины через лобовое → общий сбоку", "light": "Фары, красные стоп-сигналы, луна", "action": "Один шаг через трассу, водитель закрывает лицо руками", "sound": "Тяжёлый шаг с гулом, визг тормозов, крик, сигналы", "lines": [{"speaker": "narrator", "ru": "Ночью ты выходишь подышать. Один шаг, и ты уже на другой стороне трассы. Машины тормозят. Кто-то кричит. Ты понимаешь: тебя боятся.", "en": "At night you step out for some air. One step, and you're across the highway. Cars slam on their brakes. Someone screams. You realize they're afraid of you."}, {"speaker": "anchor", "ru": "Власти просят жителей не приближаться к объекту.", "en": "Authorities urge residents not to approach the subject.", "tone": {"ru": "нейтрально, официально", "en": "neutral, official"}}, {"speaker": "narrator", "ru": "К объекту. Не к человеку.", "en": "The subject. Not the person.", "hold": 1.5}, {"speaker": "narrator", "ru": "Ты возвращаешься в ангар раньше, чем собирался.", "en": "You head back to the hangar sooner than you planned."}]}, {"id": "S19", "time": "4:53–5:19", "part": "Глава 3", "hud": "ДЕНЬ 120 · 13,8 М", "frame": "Ангар. Внизу за стеклянной перегородкой люди в форме и доктор Орлова. Голова героя у потолочных балок, он слышит каждое слово.", "shot": "Сверху из-под балок вниз на кабинет → крупный план доктора", "light": "Лампы кабинета, тени людей в форме на стекле", "action": "Доктор встаёт из-за стола, военный уходит, хлопнув дверью", "sound": "Приглушённые голоса, хлопок двери, гул ангара", "lines": [{"speaker": "narrator", "ru": "Однажды в ангар приезжают люди в форме. Они долго говорят с доктором Орловой за закрытой дверью.", "en": "One day, people in uniform arrive at the hangar. They talk with Dr. Orlova behind a closed door for a long time."}, {"speaker": "doctor", "ru": "Он не оружие. Он мой пациент. И пока я здесь, его никто никуда не отправит.", "en": "He is not a weapon. He is my patient. And as long as I'm here, nobody is sending him anywhere.", "tone": {"ru": "жёстко, вполголоса", "en": "firm, low voice"}}, {"speaker": "narrator", "ru": "Ты слышишь каждое слово. Для твоих ушей стены ангара тоньше бумаги.", "en": "You hear every word. To your ears, the hangar walls are thinner than paper.", "hold": 1}]}, {"id": "S20", "time": "5:19–5:57", "part": "Глава 4", "hud": "ДЕНЬ 150 · 16,8 М", "frame": "Горит высотка. Пожарные лестницы не достают до верха. Гигант подставляет ладонь к балкону, люди переходят на неё.", "shot": "Общий с крыши соседнего дома → из-за плеча людей на балконе → деталь ладони", "light": "Оранжевое зарево, дым, мигалки, тёплый контровой от огня", "action": "Ладонь у балкона, люди шагают, счётчик спасённых 1 → 5 → 14", "sound": "Треск огня, сирены, кашель, напряжённый пульс", "lines": [{"speaker": "narrator", "ru": "Сто пятьдесят дней. Ночью в соседнем районе горит высотка. Пожарные лестницы не достают до верхних этажей. А ты достаёшь.", "en": "Day one hundred fifty. A high-rise is burning across town. The fire ladders can't reach the top floors. But you can."}, {"speaker": "narrator", "ru": "Ты подставляешь ладонь к балкону. Люди шагают на неё, как на плот. Один. Пятеро. Четырнадцать.", "en": "You hold your palm up to a balcony. People step onto it like a raft. One. Five. Fourteen.", "tone": {"ru": "напряжённо, нарастая", "en": "tense, building"}}, {"speaker": "narrator", "ru": "Жар обжигает пальцы. Ты не убираешь руку, пока на балконе никого не остаётся.", "en": "The heat burns your fingers. You don't pull your hand away until the balcony is empty."}, {"speaker": "anchor", "ru": "Этой ночью он спас четырнадцать человек.", "en": "Tonight, he saved fourteen people.", "tone": {"ru": "сдержанное волнение", "en": "restrained excitement"}}, {"speaker": "narrator", "ru": "Утром у ангара лежат цветы. И детские рисунки. На них ты улыбаешься.", "en": "In the morning, there are flowers outside the hangar. And children's drawings. In them, you're smiling."}]}, {"id": "S21", "time": "5:57–6:37", "part": "Глава 4", "hud": "ДЕНЬ 200 · 21,8 М", "frame": "Пустой стадион ночью. Гигант спит на поле, свернувшись, ноги на трибунах. Внизу маленькая фигура Макса.", "shot": "Сверху на стадион → снизу от Макса → средний план ладони с Максом", "light": "Прожекторы стадиона, туман, холодный контровой", "action": "Макс кричит, ладонь опускается, он забирается и садится", "sound": "Эхо стадиона, ветер, голос Макса с эхом", "lines": [{"speaker": "narrator", "ru": "Двести дней. Твой дом теперь стадион. Ты спишь на поле, свернувшись, а ноги всё равно лежат на трибунах.", "en": "Day two hundred. Your home is a stadium now. You sleep curled up on the field, and your feet still rest on the stands."}, {"speaker": "max", "ru": "Эй! Ты меня слышишь? Это я, Макс!", "en": "Hey! Can you hear me? It's me, Max!", "tone": {"ru": "кричит снизу, срывая голос", "en": "shouting up, voice cracking"}}, {"speaker": "narrator", "ru": "Ты опускаешь ладонь. Он забирается на неё.", "en": "You lower your hand. He climbs on."}, {"speaker": "max", "ru": "Прости, что пропал. Я не знал, что тебе сказать.", "en": "Sorry I disappeared. I didn't know what to say to you.", "tone": {"ru": "смущённо, тихо", "en": "embarrassed, quietly"}}, {"speaker": "max", "ru": "Помнишь, ты говорил, что в баскетболе главное — рост? Я тогда смеялся.", "en": "Remember when you said height is everything in basketball? I laughed at you.", "tone": {"ru": "с грустной улыбкой", "en": "with a sad smile"}}, {"speaker": "narrator", "ru": "Ты тоже не знаешь. Вы просто сидите. Как раньше, на площадке.", "en": "You don't either. You just sit there. Like back on the court.", "hold": 2}]}, {"id": "S22", "time": "6:37–7:11", "part": "Кульминация", "hud": "ДЕНЬ 365 · 38,3 М", "frame": "Двенадцатиэтажка, в которой вырос герой. Его лицо у окна верхнего этажа. Мама открывает окно и ставит на подоконник торт со свечой.", "shot": "ЭКП глаза у окна (рифма с хуком) → из квартиры на маму и лицо героя", "light": "Тёплое окно, свеча, ночной город, розовый контровой", "action": "Мама задувает свечу за него, герой берёт торт двумя пальцами", "sound": "Тихое пианино, шорох ветра, щелчок рамы", "lines": [{"speaker": "narrator", "ru": "Год. Ты выше дома, в котором вырос. Ты находишь своё окно. В нём горит свет.", "en": "One year. You're taller than the building you grew up in. You find your window. The light is on."}, {"speaker": "narrator", "ru": "Мама стоит на подоконнике на цыпочках. Как когда-то у дверного косяка.", "en": "Mom stands on tiptoe on the windowsill. Just like she used to at the doorframe."}, {"speaker": "mom", "ru": "С днём рождения, сынок. Я испекла торт. Тебе на один зуб, но всё-таки.", "en": "Happy birthday, sweetheart. I baked you a cake. It's one bite for you, but still.", "tone": {"ru": "сдерживая слёзы, улыбаясь", "en": "holding back tears, smiling"}}, {"speaker": "narrator", "ru": "Ты берёшь его двумя пальцами. Самый маленький и самый вкусный торт в твоей жизни.", "en": "You pick it up between two fingers. The smallest, best cake of your life.", "hold": 1.5}]}, {"id": "S23", "time": "7:11–7:28", "part": "Кульминация", "hud": "ДЕНЬ 600 · 61,8 М", "frame": "Рассвет над городом. Гигант стоит за окраиной, выше телебашни. Самолёт делает крюк в стороне, колонна грузовиков с едой тянется к нему.", "shot": "Общий из окна поезда в соседнем городе → снизу на колени гиганта", "light": "Рассвет, розовое небо, контровой розовый", "action": "Гигант медленно садится, держась за колено", "sound": "Гул самолёта, колонна грузовиков, низкий скрип суставов", "lines": [{"speaker": "narrator", "ru": "Шестьсот дней. Тебя видно из соседнего города. Самолёты облетают тебя стороной. За день ты съедаешь столько, сколько большая школа за год. И каждое утро просыпаешься от боли в коленях.", "en": "Day six hundred. You can be seen from the next city. Planes fly around you. Every day you eat as much as a big school does in a year. And every morning, your knees wake you up with pain."}]}, {"id": "S24", "time": "7:28–7:52", "part": "Кульминация", "hud": "", "frame": "Палатка учёных. Монитор с кривой сердечного ритма, рядом доктор Орлова.", "shot": "Деталь монитора → крупный план доктора", "light": "Зелёный свет монитора, полутьма", "action": "Пульс на мониторе сбивается, доктор снимает очки", "sound": "Писк монитора, тяжёлое сердцебиение издалека", "lines": [{"speaker": "narrator", "ru": "Ночью ты слышишь своё сердце. Оно стучит, как барабан в пустом зале. Медленно. Тяжело.", "en": "At night you can hear your own heart. It pounds like a drum in an empty hall. Slow. Heavy."}, {"speaker": "doctor", "ru": "Сердце не справляется. Чем вы выше, тем труднее ему качать кровь. Если рост не остановится…", "en": "Your heart can't keep up. The taller you get, the harder it has to pump. If the growth doesn't stop…", "tone": {"ru": "тихо, устало", "en": "softly, exhausted"}}, {"speaker": "narrator", "ru": "Она не договаривает. Ей и не нужно.", "en": "She doesn't finish. She doesn't have to.", "hold": 1.5}]}, {"id": "S25", "time": "7:52–8:22", "part": "Кульминация", "hud": "ДЕНЬ 1000 · 101,8 М", "frame": "Берег океана ночью. Тысячи людей с фонариками. Гигант заходит в воду, вода по пояс.", "shot": "Сверху над толпой → общий план с воды", "light": "Луна, лунная дорожка, тысячи огоньков, холодный контровой", "action": "Тяжёлые шаги в воду, волны от ног, гигант машет толпе", "sound": "Прибой, гул толпы, нарастающая музыка, затем тишина", "lines": [{"speaker": "narrator", "ru": "Тысяча дней. Каждый твой шаг — землетрясение. Учёные находят единственный выход. Океан. Вода держит тело, и сердцу становится легче.", "en": "Day one thousand. Every step you take is an earthquake. Scientists find only one way out. The ocean. Water holds your body, and your heart can rest."}, {"speaker": "anchor", "ru": "Сегодня ночью самый высокий человек на Земле покидает сушу.", "en": "Tonight, the tallest man on Earth leaves dry land.", "tone": {"ru": "торжественно, но тихо", "en": "solemn, but quiet"}}, {"speaker": "narrator", "ru": "Корабли идут рядом с тобой, как светлячки.", "en": "Ships sail beside you like fireflies."}, {"speaker": "narrator", "ru": "На берег приходят тысячи людей с фонариками. Ты больше не объект. Ты машешь им, как друзьям.", "en": "Thousands come to the shore with flashlights. You're not the subject anymore. You wave to them like old friends."}]}, {"id": "S26", "time": "8:22–8:49", "part": "Финал", "hud": "", "frame": "Гигант лежит на воде. Рядом с его ладонью маленький катер, в нём мама с карандашом. Она проводит черту на его пальце.", "shot": "Деталь карандаша на пальце (рифма с косяком) → сверху: гигант на воде под звёздами", "light": "Звёзды, луна, фонарь на катере, тёплый контровой на маме", "action": "Мама рисует черту, камера медленно уходит вверх", "sound": "Тихие волны, скрип карандаша, одна нота пианино", "lines": [{"speaker": "narrator", "ru": "Мама подплывает к тебе на маленьком катере. В руке у неё тот самый карандаш.", "en": "Mom comes out to you on a little boat. She's holding that same pencil."}, {"speaker": "mom", "ru": "Сто один метр восемьдесят. Я буду отмечать дальше. Ты только приплывай.", "en": "One hundred one meters, eighty. I'll keep marking it. Just keep swimming back to me.", "tone": {"ru": "шёпотом, нежно", "en": "whispering, tender"}}, {"speaker": "narrator", "ru": "Ты ложишься на воду. Над тобой звёзды. Впервые за тысячу дней тебе не тесно.", "en": "You lie back on the water. Stars above you. For the first time in a thousand days, you have room.", "hold": 3}]}, {"id": "S27", "time": "8:49–9:00", "part": "Вопрос зрителю", "hud": "", "frame": "Затемнение. Маленький силуэт на фоне огромного звёздного неба.", "shot": "Общий, медленный отъезд", "light": "Звёзды, мягкое тёплое свечение у горизонта", "action": "Уход в чёрное", "sound": "Затухание музыки", "lines": [{"speaker": "narrator", "ru": "А ты бы согласился расти каждый день, если бы знал, чем это закончится? Напиши в комментариях.", "en": "Would you keep growing every day if you knew how it ends? Tell me in the comments."}]}]};
+let lang = "ru";
+try { const s = localStorage.getItem("wi-lang"); if (s === "ru" || s === "en") lang = s; } catch (e) {}
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SP = Object.fromEntries(DATA.speakers.map(s => [s.id, s]));
+const allLines = DATA.scenes.flatMap(sc => sc.lines.map(l => ({...l, scene: sc.id})));
+const UI = {
+  ru: {gender:"Пол",age:"Возраст",timbre:"Тембр",pace:"Скорость",intonation:"Интонация",mood:"Настроение",accent:"Акцент, речь",delivery:"Манера",prompt:"Промпт",copyPrompt:"Копировать промпт",copyAll:"Копировать весь текст",copySpk:"Копировать реплики",copied:"Скопировано",words:"слов",lines:"реплик",file:"файл"},
+  en: {gender:"Gender",age:"Age",timbre:"Timbre",pace:"Pace",intonation:"Intonation",mood:"Mood",accent:"Accent",delivery:"Delivery",prompt:"Prompt",copyPrompt:"Copy prompt",copyAll:"Copy full text",copySpk:"Copy lines",copied:"Copied",words:"words",lines:"lines",file:"file"}
+};
+const words = (t) => (t.match(/[\p{L}\p{N}]+/gu) || []).length;
+
+function hl(str){ return esc(str).replace(/\|(.+?)\|/, "<em>$1</em>"); }
+
+function copy(text, btn, label){
+  const ok = () => { btn.textContent = UI[lang].copied; btn.classList.add("done"); setTimeout(()=>{btn.textContent = label; btn.classList.remove("done");}, 1600); };
+  const fallback = () => {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); ok(); } catch(e) {} finally { ta.remove(); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+}
+
+function renderStatic(){
+  $("t-ru").innerHTML = esc(DATA.title.ru).replace("10 см", "<em>10 см</em>");
+  $("t-en").textContent = DATA.title.en;
+  const castRows = DATA.speakers.map(s => {
+    const v = s.voice.ru;
+    return `<tr><td class="who">${esc(s.name.ru)}</td><td>${esc(s.role.ru)}</td><td>${esc(s.look.ru)}</td><td>${esc(v.gender)} · ${esc(v.age)}<br><span class="mute">${esc(v.timbre)}</span></td><td class="file">${esc(s.file)}</td></tr>`;
+  }).join("");
+  $("cast-body").innerHTML = `<tr><td class="who">Ты (герой)</td><td>Главный герой, от его лица идёт рассказ</td><td>${esc(DATA.hero.ru.replace(/^Ты — главный герой, без голоса\. /,""))}</td><td class="mute">без голоса</td><td class="mute">—</td></tr>` + castRows;
+}
+
+function render(){
+  const T = UI[lang];
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.documentElement.lang = lang;
+  $("logline").textContent = DATA.logline[lang];
+  const total = allLines.reduce((a,l)=>a+words(l[lang]),0);
+  $("facts").innerHTML = [
+    `<span class="fact"><b>${esc(DATA.duration)}</b> мин</span>`,
+    `<span class="fact"><b>${DATA.scenes.length}</b> сцены</span>`,
+    `<span class="fact"><b>${DATA.speakers.length}</b> голосов</span>`,
+    `<span class="fact"><b>${total}</b> ${T.words} (${lang.toUpperCase()})</span>`,
+    `<span class="fact">прогрессия <b>190 см → 101,8 м</b></span>`
+  ].join("");
+
+  // voices
+  const keys = ["gender","age","timbre","pace","intonation","mood","accent","delivery"];
+  $("voice-cards").innerHTML = DATA.speakers.map(s => {
+    const v = s.voice[lang];
+    return `<article class="vcard">
+      <div class="vhead"><h3>${esc(s.name[lang])}</h3><span class="file">${esc(s.file)}</span></div>
+      <dl>${keys.map(k=>`<dt>${T[k]}</dt><dd>${esc(v[k])}</dd>`).join("")}</dl>
+      <div class="prompt" id="prompt-${s.id}">${esc(v.prompt)}</div>
+      <div><button class="btn" type="button" data-copy-prompt="${s.id}">${T.copyPrompt}</button></div>
+    </article>`;
+  }).join("");
+
+  // scenes
+  $("scene-list").innerHTML = DATA.scenes.map(sc => {
+    const lines = sc.lines.length ? sc.lines.map(l => `<div class="ln"><span class="spk" data-s="${l.speaker}">${esc(SP[l.speaker].name[lang])}</span><div class="say">${l.tone ? `<span class="tone">(${esc(l.tone[lang])})</span>` : ""}${esc(l[lang])}${l.hold ? `<span class="hold">⏸ ${String(l.hold).replace(".",",")} с</span>` : ""}</div></div>`).join("")
+      : `<div class="silent">Без слов: только картинка и звук.</div>`;
+    return `<article class="scene" id="${sc.id}">
+      <div class="scene-top"><span class="sid">${sc.id}</span><span class="tc">${esc(sc.time)}</span><span class="part">${esc(sc.part)}</span>${sc.hud ? `<span class="hud">${esc(sc.hud)}</span>` : ""}</div>
+      <div class="scene-body">
+        <p class="frame">${esc(sc.frame)}</p>
+        <div class="spec">
+          <div><span>Ракурс</span>${esc(sc.shot)}</div>
+          <div><span>Свет</span>${esc(sc.light)}</div>
+          <div><span>Действие</span>${esc(sc.action)}</div>
+          <div><span>Звук</span>${esc(sc.sound)}</div>
+        </div>
+        <div class="lines">${lines}</div>
+      </div>
+    </article>`;
+  }).join("");
+
+  // full text
+  $("full-text").innerHTML = allLines.map(l => `<p><span class="tag nosel">${esc(SP[l.speaker].name[lang])}</span>${esc(l[lang])}</p>`).join("");
+  $("full-count").textContent = `${allLines.length} ${T.lines} · ${total} ${T.words}`;
+  $("copy-full").textContent = T.copyAll;
+
+  // per speaker
+  $("per-speaker").innerHTML = DATA.speakers.map(s => {
+    const ls = allLines.filter(l => l.speaker === s.id);
+    const v = s.voice[lang];
+    const n = ls.reduce((a,l)=>a+words(l[lang]),0);
+    return `<article class="pblock">
+      <div class="fullbox-top"><h3>${esc(s.name[lang])} <span class="file">· ${esc(s.file)}</span></h3><button class="btn" type="button" data-copy-spk="${s.id}">${T.copySpk}</button>
+      <span class="meta nosel">${esc(v.gender)} · ${esc(v.age)} · ${esc(v.pace.split(",")[0])} · ${esc(v.mood.split(",")[0])} — ${ls.length} ${T.lines}, ${n} ${T.words}</span></div>
+      <div class="fulltext">${ls.map(l => `<div class="pline"><span class="sid">${l.scene}</span><div class="say">${l.tone ? `<span class="tone">(${esc(l.tone[lang])})</span>` : ""}${esc(l[lang])}</div></div>`).join("")}</div>
+    </article>`;
+  }).join("");
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.lang){ lang = b.dataset.lang; try{localStorage.setItem("wi-lang", lang);}catch(err){} render(); return; }
+  if (b.id === "copy-full") return copy(allLines.map(l => l[lang]).join("\n\n"), b, UI[lang].copyAll);
+  if (b.dataset.copyPrompt) return copy(SP[b.dataset.copyPrompt].voice[lang].prompt, b, UI[lang].copyPrompt);
+  if (b.dataset.copySpk) return copy(allLines.filter(l => l.speaker === b.dataset.copySpk).map(l => l[lang]).join("\n\n"), b, UI[lang].copySpk);
+});
+
+renderStatic();
+render();
+</script>

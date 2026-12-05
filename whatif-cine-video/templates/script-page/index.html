@@ -1,0 +1,215 @@
+<title>Сценарий ролика</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Rubik:wght@700;800;900&display=swap">
+<style>
+/* Layout: one reading column; each voice block = non-copyable label strip + copyable text + copy button.
+   Single committed dark look — the channel's night-blue with glowing "tag" chips. */
+:root {
+  --bg: #0E1122; --panel: #161A31; --panel-2: #1C2140; --line: #2B3157; --fg: #EEEBF7; --muted: #A3A1C4;
+  --green: #7CF29A; --yellow: #FFD45A; --red: #FF6060; --orange: #F2A65A; --blue: #8DB8FF; --pink: #F28AC0;
+  --display: "Rubik", "Arial Black", system-ui, sans-serif; --body: "Golos Text", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: .2px; }
+h2 { font-size: 24px; font-weight: 800; display: flex; align-items: center; gap: 12px; }
+h2 .n { font-size: 13px; font-weight: 700; color: var(--bg); background: var(--yellow); border-radius: 8px; padding: 3px 8px; letter-spacing: .5px; }
+.sub { color: var(--muted); margin: 6px 0 0; font-size: 15px; max-width: 68ch; }
+section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+
+/* hero */
+.hero { display: grid; gap: 14px; padding: 28px; border-radius: 22px; background: radial-gradient(120% 140% at 85% 0%, #2a2552 0%, var(--panel) 55%); border: 1px solid var(--line); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .8px; text-transform: uppercase; padding: 5px 11px 4px; border-radius: 9px; border: 2px solid currentColor; background: rgba(12,14,26,.75); box-shadow: 0 0 14px -4px currentColor; white-space: nowrap; }
+.hero h1 { font-size: clamp(28px, 5vw, 46px); font-weight: 900; color: var(--yellow); line-height: 1.08; }
+.hero .en { font-family: var(--display); font-weight: 700; font-size: clamp(17px, 2.6vw, 22px); color: var(--fg); opacity: .9; }
+.hero .log { color: var(--muted); max-width: 70ch; margin: 0; }
+
+/* tables */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); background: var(--panel-2); }
+td.sid { font-family: var(--display); font-weight: 800; color: var(--yellow); white-space: nowrap; }
+td.sid small { display: block; font-family: var(--body); font-weight: 500; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+td .sname { font-weight: 700; display: block; margin-bottom: 2px; }
+td .snd { color: var(--muted); font-size: 14px; }
+.who { display: flex; flex-wrap: wrap; gap: 6px; }
+.file { font-variant-numeric: tabular-nums; color: var(--blue); font-weight: 600; white-space: nowrap; }
+
+/* language switch */
+.switch { display: inline-flex; padding: 4px; gap: 4px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line); width: max-content; }
+.switch button { font: 700 14px var(--display); letter-spacing: .5px; color: var(--muted); background: transparent; border: 0; border-radius: 9px; padding: 8px 16px; cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--yellow); color: var(--bg); }
+.switch button:focus-visible, .copy:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* copy blocks */
+.block { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); overflow: hidden; min-width: 0; }
+.bhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; background: var(--panel-2); border-bottom: 1px solid var(--line); user-select: none; -webkit-user-select: none; }
+.bhead .t { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 600; }
+.bhead .hint { color: var(--muted); font-size: 13px; font-weight: 500; }
+.copy { font: 700 14px var(--display); letter-spacing: .4px; color: var(--bg); background: var(--green); border: 0; border-radius: 10px; padding: 9px 16px; cursor: pointer; box-shadow: 0 0 18px -6px var(--green); white-space: nowrap; }
+.copy.done { background: var(--yellow); }
+.lines { padding: 6px 16px 14px; display: grid; }
+.line { display: grid; gap: 4px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.line:last-child { border-bottom: 0; }
+.line .lab { user-select: none; -webkit-user-select: none; display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+.line .lab .tag { font-size: 11px; padding: 3px 8px 2px; }
+.line .txt { white-space: pre-wrap; font-size: 16.5px; }
+.grid2 { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 900px) { .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.steps { counter-reset: s; display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.steps li::before { content: counter(s); font: 800 15px var(--display); color: var(--bg); background: var(--orange); border-radius: 9px; width: 30px; height: 30px; display: grid; place-items: center; }
+.err { color: var(--red); }
+/* voice cards */
+.vgrid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.vcard { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); overflow: hidden; min-width: 0; }
+.vcard .bhead { gap: 8px; }
+.params { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; padding: 14px 16px 6px; font-size: 15px; user-select: none; -webkit-user-select: none; }
+.params dt { color: var(--muted); font-size: 12px; font-family: var(--display); font-weight: 700; letter-spacing: .8px; text-transform: uppercase; padding-top: 3px; }
+.params dd { margin: 0; }
+.prompt { margin: 8px 16px 16px; border: 1px dashed var(--line); border-radius: 12px; overflow: hidden; }
+.prompt .ph { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; background: var(--panel-2); user-select: none; -webkit-user-select: none; font-size: 12px; color: var(--muted); font-family: var(--display); font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+.prompt .ph .copy { padding: 6px 12px; font-size: 13px; }
+.prompt .pt { padding: 10px 12px; font-size: 15px; white-space: pre-wrap; }
+.line .lab .tone { color: var(--orange); font-style: italic; }
+.vmini { color: var(--muted); font-size: 12.5px; font-weight: 500; flex-basis: 100%; }
+@media (max-width: 520px) { .hero { padding: 20px; } .copy { padding: 8px 12px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap" id="app"><p class="sub">Загружаю сценарий…</p></div>
+
+<script>
+(() => {
+  const TAGC = ["--yellow", "--green", "--pink", "--blue", "--orange", "--red"];
+  let S = null, lang = "ru";
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const sp = (id) => S.speakers.find((x) => x.id === id) || { name: id, color: "--muted" };
+  const chip = (id) => { const s = sp(id); return `<span class="tag" style="color:var(${s.color})">${esc(s.name)}</span>`; };
+  const VKEYS = [["gender", "Пол", "Gender"], ["age", "Возраст", "Age"], ["timbre", "Тембр", "Timbre"], ["pace", "Скорость", "Pace"], ["intonation", "Интонация", "Intonation"], ["mood", "Настроение", "Mood"], ["accent", "Акцент / речь", "Accent"], ["delivery", "Манера", "Delivery"]];
+  const V = (s) => (s.voice && (s.voice[lang] || s.voice.ru)) || null;
+  const toneOf = (l) => (l.tone ? (l.tone[lang] || l.tone.ru || "") : "");
+  const switchHTML = () => `<div class="switch" role="group" aria-label="Язык"><button data-lang="ru" aria-pressed="${lang === "ru"}">Русский</button><button data-lang="en" aria-pressed="${lang === "en"}">English</button></div>`;
+  const words = (t) => (t.trim().match(/\S+/g) || []).length;
+  const allLines = () => S.scenes.flatMap((sc) => sc.lines.map((l) => ({ ...l, scene: sc.id })));
+  const fmtDur = (w, l) => { const sec = Math.round((w / (l === "ru" ? 125 : 145)) * 60); return `~${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; };
+
+  async function copyText(btn, text) {
+    const label = btn.textContent;
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {
+      const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (_) {} ta.remove();
+    }
+    btn.textContent = "Скопировано ✓"; btn.classList.add("done");
+    setTimeout(() => { btn.textContent = label; btn.classList.remove("done"); }, 1600);
+  }
+
+  function block({ title, hint, lines, showLabels, key }) {
+    const text = lines.map((l) => l[lang]).join("\n\n");
+    return `<div class="block">
+      <div class="bhead"><div class="t">${title}<span class="hint">${hint}</span></div>
+        <button class="copy" data-copy="${key}">Копировать</button></div>
+      <div class="lines">${lines.map((l) => { const tn = toneOf(l); return `<div class="line">${showLabels ? `<div class="lab">${l.scene} ${chip(l.sp)}${tn ? ` <span class="tone">${esc(tn)}</span>` : ""}</div>` : `<div class="lab">${l.scene}${tn ? ` <span class="tone">${esc(tn)}</span>` : ""}</div>`}<div class="txt">${esc(l[lang])}</div></div>`; }).join("")}</div>
+    </div>`;
+  }
+
+  function render() {
+    const L = allLines();
+    const copies = {};
+    const full = L;
+    copies.full = full.map((l) => l[lang]).join("\n\n");
+    const per = S.speakers.map((s) => ({ s, lines: L.filter((l) => l.sp === s.id) })).filter((x) => x.lines.length);
+    per.forEach((p) => { copies[p.s.id] = p.lines.map((l) => l[lang]).join("\n\n"); });
+    const multi = per.length > 1;
+    const voiced = per.filter((p) => V(p.s));
+    voiced.forEach((p) => { copies["vp_" + p.s.id] = V(p.s).prompt || ""; });
+    const T = lang === "en"
+      ? { voices: "Voices for AI voice-over", vsub: "Paste the prompt into your voice generator (voice design / voice description). Parameters below are for fine-tuning.", prompt: "Prompt for the voice generator", copy: "Copy" }
+      : { voices: "Голоса для ИИ-озвучки", vsub: "Промпт вставь в генератор голоса (описание голоса / voice design). Параметры ниже — для точной настройки.", prompt: "Промпт для генератора голоса", copy: "Копировать" };
+    const totalW = words(copies.full);
+
+    $("#app").innerHTML = `
+    <header class="hero">
+      <div class="meta">
+        <span class="tag" style="color:var(--green)">${esc(S.meta.duration)}</span>
+        <span class="tag" style="color:var(--blue)">Язык видео: ${esc(S.meta.language)}</span>
+        <span class="tag" style="color:var(--orange)">Стиль: ${esc(S.meta.style)}</span>
+        <span class="tag" style="color:var(--pink)">${S.scenes.length} сцен</span>
+      </div>
+      <h1>${esc(S.title.ru)}</h1>
+      <div class="en">${esc(S.title.en)}</div>
+      <p class="log">${esc(S.logline)}</p>
+    </header>
+
+    <section>
+      <h2><span class="n">1</span>Персонажи и голоса</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Кто говорит</th><th>Роль</th><th>Как выглядит</th><th>Голос</th><th>Файл озвучки</th><th>Реплик</th></tr></thead>
+        <tbody>${S.speakers.map((s) => { const n = L.filter((l) => l.sp === s.id).length; const v = V(s); return `<tr><td>${chip(s.id)}</td><td>${esc(s.role)}</td><td>${esc(s.look)}</td><td>${v ? esc([v.gender, v.age, v.timbre].filter(Boolean).join(", ")) : "—"}</td><td class="file">${n ? esc(s.file) : "—"}</td><td>${n || "без голоса"}</td></tr>`; }).join("")}</tbody>
+      </table></div>
+    </section>
+
+    ${voiced.length ? `<section>
+      <div class="bar"><h2><span class="n">2</span>${T.voices}</h2>${switchHTML()}</div>
+      <p class="sub">${T.vsub}</p>
+      <div class="vgrid">${voiced.map((p) => { const v = V(p.s); return `<div class="vcard">
+        <div class="bhead"><div class="t">${chip(p.s.id)}<span class="hint file">${esc(p.s.file)}</span></div></div>
+        <dl class="params">${VKEYS.filter(([k]) => v[k]).map(([k, ru, en]) => `<dt>${lang === "en" ? en : ru}</dt><dd>${esc(v[k])}</dd>`).join("")}</dl>
+        <div class="prompt"><div class="ph">${T.prompt}<button class="copy" data-copy="vp_${p.s.id}">${T.copy}</button></div><div class="pt">${esc(v.prompt || "")}</div></div>
+      </div>`; }).join("")}</div>
+    </section>` : ""}
+
+    <section>
+      <h2><span class="n">${voiced.length ? 3 : 2}</span>Сценарий по сценам</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Сцена</th><th>Что в кадре</th><th>Говорят</th><th>Звук</th></tr></thead>
+        <tbody>${S.scenes.map((sc) => { const who = [...new Set(sc.lines.map((l) => l.sp))]; return `<tr>
+          <td class="sid">${sc.id}<small>${esc(sc.time)}</small></td>
+          <td><span class="sname">${esc(sc.name)}</span>${esc(sc.shot)}</td>
+          <td><div class="who">${who.map(chip).join("") || "—"}</div></td>
+          <td class="snd">${esc(sc.sound)}</td></tr>`; }).join("")}</tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <div class="bar">
+        <h2><span class="n">${voiced.length ? 4 : 3}</span>Текст озвучки</h2>
+        ${switchHTML()}
+      </div>
+      <p class="sub">Имена спикеров, номера сцен и пометки интонации (оранжевым) не копируются: в буфер попадает только то, что нужно прочитать. Реплики разделены пустой строкой.</p>
+      ${block({ title: `<span class="tag" style="color:var(--yellow)">Весь текст</span>`, hint: `${totalW} слов · ${fmtDur(totalW, lang)}`, lines: full, showLabels: true, key: "full" })}
+    </section>
+
+    ${multi ? `<section>
+      <h2><span class="n">${voiced.length ? 5 : 4}</span>Текст по персонажам</h2>
+      <p class="sub">Каждый блок — один файл озвучки. Читай реплики по порядку, между ними пауза около секунды.</p>
+      <div class="grid2">${per.map((p) => block({ title: chip(p.s.id), hint: `${p.lines.length} реплик · <span class="file">${esc(p.s.file)}</span>${V(p.s) ? `<span class="vmini">${esc([V(p.s).gender, V(p.s).age, V(p.s).pace, V(p.s).mood].filter(Boolean).join(" · "))}</span>` : ""}`, lines: p.lines, showLabels: false, key: p.s.id })).join("")}</div>
+    </section>` : ""}
+
+    <section>
+      <h2><span class="n">${(multi ? 5 : 4) + (voiced.length ? 1 : 0)}</span>Как прислать озвучку</h2>
+      <ol class="steps">${S.delivery.map((d) => `<li><div>${esc(d)}</div></li>`).join("")}</ol>
+    </section>`;
+
+    document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => copyText(b, copies[b.dataset.copy])));
+    document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  }
+  function setLang(l) { lang = l; try { localStorage.setItem("vo-lang", l); } catch (_) {} render(); }
+
+  fetch("script.json").then((r) => r.json()).then((d) => {
+    S = d; lang = d.meta.lang === "en" ? "en" : "ru";
+    try { const saved = localStorage.getItem("vo-lang"); if (saved === "ru" || saved === "en") lang = saved; } catch (_) {}
+    render();
+  }).catch(() => { $("#app").innerHTML = `<p class="err">Не удалось загрузить script.json рядом со страницей.</p>`; });
+})();
+</script>
